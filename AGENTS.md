@@ -257,13 +257,41 @@ cualquier estado → error (con `message`)
 
 ## 7. Frontend: marca y convenciones
 
-- **Tokens de marca** en `apps/*/src/app/globals.css`: `ink #121621`, `paper #F6F4F4`, `gray #686868`, `crimson #E22366`,
-  `wine #7A1B3D`, `error #D7473A`. No uses colores sueltos.
-- **Crimson al mínimo**: solo como acento (paso activo, punto de "procesando", foco). Nunca fondo grande ni texto chico.
-  Si una sección necesita color, usa **wine**. Los errores usan `error`, nunca crimson.
-- Producto financiero: tono **formal**. Tipografías: **Bebas Neue** para titulares (una sola variante, mayúsculas),
-  **Inter** para texto, **JetBrains Mono** para montos, hashes, IDs y código (con `tabular-nums`).
+- **Marca: el diseño de Lendara Shield es el definitivo para todo Lendara.** Fuente de verdad: el archivo "Lendara" en
+  Penpot (página "Shield · Escritorio", board "Componentes · Lendara", y los sets de tokens "DS · …"). Las pantallas
+  de Ramp viven en la página "Ramp · Escritorio", ordenadas como las de Shield: landing (copia vinculada del
+  componente "Web / Ramp / 1440"), dashboard, widget en tu app y docs; debajo, la demo y los estados del widget. Por producto
+  **solo cambian algunos colores**; el diseño no se toca. Shield es el más colorido (rosa con coral y damasco). Ramp
+  es **vino `#A61848`** con la misma receta suave de Shield en los escenarios (hero, tarjeta de entrada para apps,
+  cierre): base clara de durazno `#FFE9D9` a `#F0D3DC` y vino medio `#D28CA3`, con manchas translúcidas de vino (50 %),
+  damasco `#FFB36B` (50 %) y vino profundo `#7A1035` (`product-ramp-deep`, 35 %). **Nunca vino sólido como fondo**:
+  se vuelve duro. El vino (`product-ramp`, 7.4:1 sobre blanco) también va en texto y marcas
+  (nombre del producto, eyebrows, subrayado activo, barras, flechas, líneas); durazno `#FFE9D9` (`product-ramp-soft`)
+  y damasco solo rellenan, porque no alcanzan contraste como texto. Todo lo demás es igual a Shield:
+  pantallas blancas, mismos botones, campos con la etiqueta arriba, tarjetas con borde, avisos y lista de pasos.
+- En código, `apps/*/src/app/design-tokens.css` es **copia literal** del de Shield (`apps/web/src/app/design-tokens.css`
+  en `lendara-shield`) más el bloque del acento de Ramp; `globals.css` mapea los alias (`ink`, `paper`, `gray`,
+  `crimson`, `wine`, `surface`, `line`) igual que Shield, y `components/widget/ui.tsx` copia sus primitivos
+  (`components/ui/primitives.tsx`). Si Shield cambia, se actualiza acá. No uses colores sueltos.
+- Botones y links: un solo color de acción `#C21852`. Crimson `#E22366` solo en el isotipo. Estados con sus tokens
+  (`success`, `error`, `warning`, `info` + `-subtle`/`-accent`), nunca con el color de marca. Selección en tinta.
+- Tipografías (`src/lib/fonts.ts`, igual que Shield): **Sora 600** para títulos, **Inter** para texto y montos (con
+  `tabular-nums`), **Geist Mono** para direcciones, hashes, tarjetas, claves y código.
+- **Header de producto** en todo lo que es de un producto (landing, docs, dashboard, 404; decisión del 2026-12-04):
+  `components/brand/site-header.tsx` con "Lendara | Ramp", los links al centro y, a la derecha, "Todos los productos",
+  el badge de red, el idioma y el CTA. El header de Lendara (menú Productos, Recursos, Contacto) es solo para la home.
+  "Todos los productos" es la única puerta a los otros productos: debajo de `lg` pasa a la fila de links, nunca se
+  oculta. El badge dice **"Testnet"** en todos los productos (es la red); "sandbox" se usa en el texto para los rieles
+  simulados de Ramp. Footer único (`components/brand/site-footer.tsx`) en landing, docs, dashboard y 404.
+- Cada ruta tiene su propio layout raíz (`app/[lang]`, `app/docs/[lang]`, `app/dashboard`, `app/widget`, `app/(root)`)
+  para que `<html lang>` sea el idioma de la página; las URLs sin ruta caen en `app/global-not-found.tsx`.
+- El landing copia la estructura del de Shield (hero con escenario, dos formas de entrar, secciones
+  con borde, panel de cierre) con las clases de `globals.css`; el escenario solo vive en el landing.
 - Motion: un solo momento animado en la carga del hero; respetar `prefers-reduced-motion`.
+- **Nombre del producto:** como Shield, la app es básica y la marca de Ramp se nota solo en detalles mínimos (nombre
+  en el header, eyebrows, subrayado activo, barras y punto de "Procesando" en vino). El copy dice "Ramp" (o "Lendara
+  Ramp" la primera vez) donde el producto hace algo; "Lendara" queda para la empresa, el emisor del USDC de prueba y
+  el pie del widget ("Protegido por Lendara"). La demo es la app de un integrador: su header dice solo "Demo".
 - **Idiomas:** el widget, la demo, las docs y la landing son **es/en**. Copy en español con **tuteo**. El dashboard está
   en inglés.
 - **Widget** (`/widget/[id]`): checkout tipo modal con 5 pasos (Monto → Tus datos → Pago → Revisar → Estado). Datos
