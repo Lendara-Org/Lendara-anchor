@@ -20,7 +20,7 @@ export const chrome: DocChrome = {
 export const pages: Record<DocSlug, DocPage> = {
   "": {
     title: "Lendara Ramp sandbox",
-    description: "An embeddable fiat → USDC on-ramp on Stellar testnet, for Costa Rica, Argentina and Chile.",
+    description: "Bring local currency to USDC inside your app. Everything runs on Stellar testnet, with no real money.",
     body: () => (
       <>
         <P>

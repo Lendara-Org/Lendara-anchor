@@ -291,7 +291,7 @@ cualquier estado → error (con `message`)
 - **Nombre del producto:** como Shield, la app es básica y la marca de Ramp se nota solo en detalles mínimos (nombre
   en el header, eyebrows, subrayado activo, barras y punto de "Procesando" en vino). El copy dice "Ramp" (o "Lendara
   Ramp" la primera vez) donde el producto hace algo; "Lendara" queda para la empresa, el emisor del USDC de prueba y
-  el pie del widget ("Protegido por Lendara"). La demo es la app de un integrador: su header dice solo "Demo".
+  el pie del widget ("Procesado por Lendara en Stellar testnet"). La demo es la app de un integrador: su header dice solo "Demo".
 - **Idiomas:** el widget, la demo, las docs y la landing son **es/en**. Copy en español con **tuteo**. El dashboard está
   en inglés.
 - **Widget** (`/widget/[id]`): checkout tipo modal con 5 pasos (Monto → Tus datos → Pago → Revisar → Estado). Datos

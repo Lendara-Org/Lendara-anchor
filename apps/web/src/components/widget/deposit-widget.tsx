@@ -147,12 +147,15 @@ export function DepositWidget({ transactionId, token, lang, fiatCurrency, fiatAm
 
       <main className="mx-auto flex w-full max-w-[560px] flex-1 flex-col gap-6 px-5 py-6 sm:px-8 sm:py-8">
         <div className="space-y-4">
-          <Progress current={shown} total={t.steps.length} finished={!!ready && isTerminal(ready.tx.transaction.status)} />
+          {/* While loading or on an error there is no step to show. */}
+          {ready && <Progress current={shown} total={t.steps.length} finished={isTerminal(ready.tx.transaction.status)} />}
           <div className="space-y-1">
             <h1 className="font-display text-[32px] leading-10 font-semibold">{t.title}</h1>
-            <p className="text-lg text-gray">
-              {t.stepOf(shown + 1, t.steps.length)} · {t.steps[shown]}
-            </p>
+            {ready && (
+              <p className="text-lg text-gray">
+                {t.stepOf(shown + 1, t.steps.length)} · {t.steps[shown]}
+              </p>
+            )}
           </div>
         </div>
 

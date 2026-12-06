@@ -32,5 +32,5 @@ export type LandingCopy = {
   };
   how: { title: string; steps: string[] };
   status: { title: string; done: string[]; next: string[]; doneLabel: string; nextLabel: string; note: string };
-  final: { title: string; body: string; primary: string; secondary: string };
+  final: { eyebrow: string; title: string; body: string; primary: string; secondary: string };
 };

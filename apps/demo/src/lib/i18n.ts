@@ -8,7 +8,7 @@ const en = {
   copied: "Copied",
   banner: "Demo app on Stellar testnet. Payments are simulated by the Lendara Ramp sandbox; no real money moves.",
   title: "Add dollars to your wallet",
-  subtitle: "Pay in your local currency and receive USDC on Stellar in seconds.",
+  subtitle: "Pay in your local currency and receive USDC in your Stellar wallet.",
   wallet: {
     step: "Your Stellar wallet",
     create: "Create a test wallet",
@@ -50,6 +50,7 @@ const en = {
   testCard: "Test card",
   testCardRest: "any future date and CVC.",
   startError: "Could not start the payment.",
+  paymentError: "The payment didn't go through. You can try again; the details are in the widget events.",
   result: {
     received: (usdc: string) => `${usdc} USDC received`,
     viewTx: "See the Stellar transaction",
@@ -73,7 +74,7 @@ const es: Messages = {
   copied: "Copiado",
   banner: "App de demostración en Stellar testnet. Los pagos los simula el sandbox de Lendara Ramp; no se mueve dinero real.",
   title: "Agrega dólares a tu wallet",
-  subtitle: "Paga en tu moneda local y recibe USDC en Stellar en segundos.",
+  subtitle: "Paga en tu moneda local y recibe USDC en tu wallet de Stellar.",
   wallet: {
     step: "Tu wallet de Stellar",
     create: "Crear una wallet de prueba",
@@ -115,6 +116,7 @@ const es: Messages = {
   testCard: "Tarjeta de prueba",
   testCardRest: "cualquier fecha futura y CVC.",
   startError: "No se pudo iniciar el pago.",
+  paymentError: "El pago no se completó. Puedes intentarlo de nuevo; el detalle está en los eventos del widget.",
   result: {
     received: (usdc: string) => `Recibiste ${usdc} USDC`,
     viewTx: "Ver la transacción en Stellar",
