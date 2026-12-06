@@ -2,13 +2,13 @@ import type { LandingCopy } from "./types";
 
 export const es: LandingCopy = {
   meta: {
-    title: "Lendara · Rampa de moneda local a USDC sobre Stellar",
+    title: "Lendara Ramp · Rampa de moneda local a USDC sobre Stellar",
     description:
       "El riel de colones, pesos argentinos y pesos chilenos a USDC que tu app no tiene que construir desde cero. Sandbox en Stellar testnet.",
   },
   nav: { docs: "Docs", dashboard: "Dashboard", demo: "Demo" },
   hero: {
-    eyebrow: "Lendara Anchor · Sandbox",
+    eyebrow: "Lendara Ramp · Testnet de Stellar",
     title: "El riel de moneda local a USDC que tu app no tiene que construir desde cero",
     lead: "Tus usuarios pagan en colones, pesos argentinos o pesos chilenos y reciben USDC en su wallet de Stellar.",
     points: [
@@ -48,7 +48,7 @@ export const es: LandingCopy = {
   },
   integrate: {
     title: "Qué vas a integrar",
-    lead: "Tú pones la wallet o la app; Lendara pone el riel.",
+    lead: "Tú pones la wallet o la app; Ramp pone el riel.",
     apps: {
       title: "Si tienes una app o dApp",
       body: "Un SDK para tu servidor y un widget para el navegador. Creas una sesión, abres el widget y recibes el resultado.",
@@ -63,9 +63,9 @@ export const es: LandingCopy = {
     title: "Cómo funciona",
     steps: [
       "Tu servidor crea una sesión para la cuenta de Stellar del usuario.",
-      "El usuario elige moneda y monto en el widget de Lendara y ve la cotización.",
+      "El usuario elige moneda y monto en el widget de Ramp y ve la cotización.",
       "Paga con su medio local. En el sandbox, con una tarjeta de prueba.",
-      "Lendara envía USDC a su wallet y tu app recibe el estado final con el hash.",
+      "Ramp envía USDC a su wallet y tu app recibe el estado final con el hash.",
     ],
   },
   status: {
@@ -87,5 +87,4 @@ export const es: LandingCopy = {
     primary: "Crear un proyecto",
     secondary: "Leer el inicio rápido",
   },
-  footer: { sandbox: "Sandbox en Stellar testnet. No se mueve dinero real.", source: "Código fuente" },
 };

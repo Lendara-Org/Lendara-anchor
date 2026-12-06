@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { DepositWidget } from "@/components/widget/deposit-widget";
 
 export const metadata: Metadata = {
-  title: "Deposit",
+  title: { absolute: "Deposit · Lendara Ramp" },
   robots: { index: false, follow: false },
 };
 

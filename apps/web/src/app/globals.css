@@ -1,22 +1,22 @@
 @import "tailwindcss";
+@import "./design-tokens.css";
 
-/* Lendara brand tokens (frontend-docs/tokens.css). Light mode only: the team
+/* Lendara brand tokens (same as Lendara Shield). Light mode only: the team
    decides dark tones by hand, so the browser must not apply its own. */
 :root {
   color-scheme: light;
 }
 
 @theme {
-  --color-ink: #121621;
-  --color-paper: #f6f4f4;
-  --color-gray: #686868;
-  /* Accent only: active step, focus. Never a large surface or small text. */
-  --color-crimson: #e22366;
-  --color-wine: #7a1b3d;
-  /* Kept apart from crimson so an error never looks like a brand accent. */
-  --color-error: #d7473a;
-  --color-surface: #ffffff;
-  --color-line: color-mix(in srgb, #121621 12%, transparent);
+  --color-ink: var(--color-text-primary);
+  --color-paper: var(--color-surface-subtle);
+  --color-gray: var(--color-text-secondary);
+  --color-crimson: var(--color-brand-primary);
+  --color-wine: var(--color-action-primary);
+  --color-ok: var(--color-success);
+  --color-warn: var(--color-warning);
+  --color-surface: var(--color-surface-primary);
+  --color-line: var(--color-border-default);
 
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --default-transition-duration: 200ms;
@@ -30,30 +30,25 @@
       transform: translateY(4px);
     }
   }
-
-  /* Barely-there drift on hero/CTA background images, to read as a quiet video loop rather than a static photo. */
-  --animate-drift: drift 28s ease-in-out infinite;
-
-  @keyframes drift {
-    0%,
-    100% {
-      transform: scale(1.06) translate(0, 0);
-    }
-    50% {
-      transform: scale(1.12) translate(-1.2%, -1%);
-    }
-  }
 }
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-display: var(--font-bebas-neue), var(--font-inter), sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-sora), var(--font-inter), sans-serif;
 }
 
 @layer base {
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-surface font-sans text-ink antialiased;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-sora), ui-sans-serif, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
   }
 
   /* Amounts and IDs must not shift width while they update. */
@@ -62,8 +57,45 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-crimson;
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
   }
+}
+
+/* Landing visuals: Lendara Shield's recipes (lendara-shield apps/web/src/app/globals.css).
+   Per product only the colors change. Same recipe for both: a light base that ends in a
+   mid tone of the accent, with translucent blobs on top; never the accent as a solid.
+   Shield: pink with coral and damasco. Ramp: vino with damasco and vino profundo. */
+.landing-visual-hero { display: grid; align-items: center; gap: 48px; }
+.payment-hero-visual { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; min-height: 640px; padding: 48px 32px; overflow: hidden; border-radius: 32px; background: #F0D3DC; }
+.payment-mesh { position: absolute; z-index: -1; inset: 0; background:
+  radial-gradient(ellipse at 0% 100%, #A6184880, transparent 60%),
+  radial-gradient(ellipse at 100% 0%, #FFB36B80, transparent 60%),
+  radial-gradient(ellipse at 100% 100%, #7A103559, transparent 55%),
+  linear-gradient(135deg, var(--color-product-ramp-soft), #F0D3DC 50%, #D28CA3); }
+.payment-illustration { width: 100%; max-width: 500px; border: 1px solid #FFFFFFB3; border-radius: 24px; padding: 28px; background: var(--color-surface-primary); box-shadow: 0 24px 64px #20344D1A; }
+.entry-payment-visual { display: flex; align-items: center; justify-content: center; min-height: 360px; padding: 40px; overflow: hidden; }
+.entry-payment-visual--app { background: radial-gradient(ellipse at 0% 100%, #A6184880, transparent 60%), radial-gradient(ellipse at 100% 0%, #FFB36B80, transparent 60%), radial-gradient(ellipse at 100% 100%, #7A103559, transparent 55%), linear-gradient(135deg, #FFE9D9, #F0D3DC 50%, #D28CA3); }
+.entry-payment-visual--wallet { background: radial-gradient(ellipse at 100% 5%, #A6184833, transparent 60%), radial-gradient(ellipse at 10% 90%, #FFE9D9, transparent 65%), linear-gradient(140deg, #EAF0F8, #FFFFFF); }
+.entry-payment-window { width: 100%; max-width: 460px; overflow: hidden; border-radius: 18px; background: var(--color-surface-primary); box-shadow: 0 18px 48px #20344D14; border: 1px solid #FFFFFFB3; transition: transform 650ms cubic-bezier(.2,.8,.2,1), box-shadow 650ms ease; }
+.entry-window-bar { display: flex; align-items: center; gap: 6px; padding: 16px 24px; background: var(--color-surface-subtle); border-bottom: 1px solid var(--color-border-default); }
+.entry-window-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-border-default); }
+.entry-window-body { padding: 24px; }
+.entry-start { color: var(--color-text-secondary); font-size: 14px; line-height: 22px; }
+.entry-currency { margin-top: 8px; font-family: var(--font-sora), sans-serif; font-size: 26px; line-height: 34px; font-weight: 600; letter-spacing: -.025em; }
+.entry-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
+.entry-chips span { padding: 8px 14px; border-radius: 8px; font-size: 13px; background: var(--color-surface-subtle); color: var(--color-text-secondary); }
+.entry-chips span:first-child { background: var(--color-product-ramp-soft); color: var(--color-product-ramp); }
+.entry-route { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--color-border-default); margin-top: 24px; padding-top: 20px; font-size: 14px; line-height: 22px; }
+.entry-route-arrow { color: var(--color-product-ramp); font-size: 24px; transition: transform 650ms cubic-bezier(.2,.8,.2,1); }
+.entry-note { margin-top: 20px; border-radius: 8px; padding: 10px 12px; background: var(--color-surface-subtle); color: var(--color-text-secondary); font-family: var(--font-geist-mono), monospace; font-size: 12px; line-height: 18px; text-align: center; overflow-wrap: anywhere; }
+.developer-banner { margin-inline: calc(50% - 50vw); padding: 64px max(20px, calc((100vw - 1344px) / 2)); background: linear-gradient(to bottom, transparent 45%, #FFFFFF 100%), radial-gradient(ellipse at 0% 60%, #A6184859, transparent 65%), radial-gradient(ellipse at 100% 0%, #FFB36B66, transparent 65%), #F0D3DC; }
+.developer-banner-panel { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 48px 24px; text-align: center; border-radius: 24px; background: var(--color-surface-primary); }
+@media (min-width: 1024px) { .landing-visual-hero { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 40px; } .payment-hero-visual { min-height: 780px; } .developer-banner { padding-block: 96px; } .developer-banner-panel { gap: 32px; padding: 80px 48px; } .payment-illustration { padding: 36px; } }
+@media (max-width: 639px) { .payment-hero-visual { min-height: 560px; padding: 32px 20px; border-radius: 24px; } .payment-illustration { padding: 20px; } .entry-payment-visual { padding: 24px 16px; min-height: 320px; } .entry-window-body { padding: 20px; } .entry-currency { font-size: 22px; line-height: 30px; } .entry-route { font-size: 12px; gap: 8px; } }
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .entry-payment-window { transform: translateY(-10px); box-shadow: 0 28px 60px #20344D24; }
+  .group:hover .entry-route-arrow { transform: translateX(6px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -81,7 +81,7 @@ function ProjectView({ apiKey }: { apiKey: string }) {
     <Shell actions={signOut}>
       <div className="mb-6">
         <p className="text-xs font-medium uppercase tracking-wider text-gray">Project</p>
-        <h1 className="mt-1 text-2xl font-semibold text-ink">{project?.key === apiKey ? project.name : "…"}</h1>
+        <h1 className="mt-1 font-display text-[40px] leading-[46px] font-semibold sm:text-[52px] sm:leading-[60px]">{project?.key === apiKey ? project.name : "…"}</h1>
       </div>
       {/* Mobile order: transactions, key and test cards, quickstart. */}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">

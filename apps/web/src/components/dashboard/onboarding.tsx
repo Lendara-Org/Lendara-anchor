@@ -11,8 +11,8 @@ export function Onboarding({ onCreated, onSignIn }: Props) {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold text-ink">Start testing Lendara</h1>
-        <p className="mt-1 text-sm text-gray">
+        <h1 className="font-display text-[40px] leading-[46px] font-semibold sm:text-[52px] sm:leading-[60px]">Start testing Lendara Ramp</h1>
+        <p className="mt-4 text-lg leading-8 text-gray">
           A sandbox project gives you an API key to create on-ramp sessions on Stellar testnet. No account needed.
         </p>
       </div>

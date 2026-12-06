@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { DOC_LANGS, DOC_SLUGS, docHref, type DocChrome, type DocLang, type DocPage, type DocSlug } from "@/lib/docs";
-import { DEMO_URL } from "@/lib/site";
-import { Isotipo } from "../brand/isotipo";
+import { DOC_SLUGS, docHref, type DocChrome, type DocLang, type DocPage, type DocSlug } from "@/lib/docs";
+import { SiteFooter } from "../brand/site-footer";
+import { SiteHeader } from "../brand/site-header";
 
 type Props = {
   lang: DocLang;
@@ -24,7 +24,7 @@ export function DocsLayout({ lang, slug, page, chrome, titles }: Props) {
             href={docHref(lang, s)}
             aria-current={s === slug ? "page" : undefined}
             className={`block rounded-md px-3 py-1.5 transition ${
-              s === slug ? "bg-paper font-medium text-ink" : "text-gray hover:text-ink"
+              s === slug ? "bg-paper font-semibold text-ink" : "text-gray hover:text-ink"
             }`}
           >
             {titles[s]}
@@ -35,48 +35,11 @@ export function DocsLayout({ lang, slug, page, chrome, titles }: Props) {
   );
 
   return (
-    <div lang={lang} className="min-h-dvh bg-surface">
-      <header className="sticky top-0 z-10 border-b border-line bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <Link href={`/${lang}`} className="flex items-center gap-2">
-              <Isotipo className="h-5 w-auto text-crimson" />
-              <span className="font-display text-2xl leading-none tracking-wide">Lendara</span>
-              <span className="rounded-sm bg-wine px-1.5 py-0.5 font-mono text-[10px] uppercase leading-none text-paper">
-                Sandbox
-              </span>
-            </Link>
-            <Link href={docHref(lang, "")} className="text-sm text-gray hover:text-ink">
-              {chrome.docs}
-            </Link>
-          </div>
-          <nav className="flex items-center gap-4 text-sm">
-            <Link href="/dashboard" className="hidden text-gray hover:text-ink sm:inline">
-              {chrome.dashboard}
-            </Link>
-            <a href={DEMO_URL} target="_blank" rel="noreferrer" className="hidden text-gray hover:text-ink sm:inline">
-              {chrome.demo}
-            </a>
-            <div role="group" aria-label="Language" className="flex rounded-md border border-line p-0.5 text-xs">
-              {DOC_LANGS.map((l) => (
-                <Link
-                  key={l}
-                  href={docHref(l, slug)}
-                  hrefLang={l}
-                  aria-current={l === lang ? "true" : undefined}
-                  className={`rounded px-2.5 py-1 font-mono uppercase transition ${
-                    l === lang ? "bg-ink text-paper" : "text-gray hover:text-ink"
-                  }`}
-                >
-                  {l}
-                </Link>
-              ))}
-            </div>
-          </nav>
-        </div>
-      </header>
+    <div className="min-h-dvh bg-surface">
+      <SiteHeader lang={lang} current="docs" hrefFor={(l) => docHref(l, slug)} />
 
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-8 px-4 py-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:py-12">
+      {/* Same width and margins as the header, so the content lines up with the logo. */}
+      <div className="mx-auto grid max-w-[1440px] grid-cols-[minmax(0,1fr)] gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:px-12 lg:py-12">
         <aside className="lg:sticky lg:top-20 lg:self-start">
           <details className="rounded-lg border border-line lg:hidden">
             <summary className="cursor-pointer px-4 py-3 text-sm font-medium">{chrome.menu}</summary>
@@ -110,6 +73,8 @@ export function DocsLayout({ lang, slug, page, chrome, titles }: Props) {
           </nav>
         </article>
       </div>
+
+      <SiteFooter lang={lang} />
     </div>
   );
 }
