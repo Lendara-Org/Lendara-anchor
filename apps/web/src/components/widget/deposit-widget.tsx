@@ -3,24 +3,26 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { scenarioFor } from "@/lib/card";
 import { isTerminal } from "@/lib/format";
-import { getMessages, type Messages } from "@/lib/i18n";
+import { getMessages } from "@/lib/i18n";
 import { ApiError, widgetApi, type TransactionStatus, type WidgetTransaction } from "@/lib/widget-api";
 import { clearSession, startSession } from "@/lib/widget-session";
-import { Isotipo } from "../brand/isotipo";
+import { ProductMark } from "../brand/product-bar";
 import { AmountStep } from "./amount-step";
 import { CardStep } from "./card-step";
 import { DetailsStep } from "./details-step";
 import { initialDraft, type Draft } from "./draft";
 import { ReviewStep } from "./review-step";
 import { StatusStep } from "./status-step";
-import { Button, LockIcon } from "./ui";
+import { Button, Notice } from "./ui";
 
 const POLL_MS = 2000;
 const STATUS_STEP = 4;
 
+type Failure = { title: string; message: string; retry: boolean };
+
 type State =
   | { phase: "loading" }
-  | { phase: "error"; message: string; retry: boolean }
+  | ({ phase: "error" } & Failure)
   | { phase: "ready"; accessToken: string; tx: WidgetTransaction };
 
 type Props = {
@@ -39,13 +41,21 @@ export function DepositWidget({ transactionId, token, lang, fiatCurrency, fiatAm
   const [draft, setDraft] = useState<Draft>(() => initialDraft(fiatCurrency, fiatAmount));
   const embed = useEmbed();
 
+  // app/widget/layout.tsx can't read ?lang=, so the page's language is set here.
+  useEffect(() => {
+    document.documentElement.lang = code;
+  }, [code]);
+
   const fail = useCallback(
-    (err: unknown, unauthorized = t.errors.sessionExpired) => {
+    (
+      err: unknown,
+      unauthorized: Failure = { title: t.errors.sessionExpiredTitle, message: t.errors.sessionExpired, retry: false },
+    ) => {
       if (err instanceof ApiError && err.status === 401) {
         clearSession(transactionId);
-        setState({ phase: "error", message: unauthorized, retry: false });
+        setState({ phase: "error", ...unauthorized });
       } else {
-        setState({ phase: "error", message: t.errors.generic, retry: true });
+        setState({ phase: "error", title: t.errors.genericTitle, message: t.errors.generic, retry: true });
       }
     },
     [transactionId, t],
@@ -72,7 +82,7 @@ export function DepositWidget({ transactionId, token, lang, fiatCurrency, fiatAm
         setState({ phase: "ready", accessToken, tx });
       })
       .catch((err: unknown) => {
-        if (!cancelled) fail(err, t.errors.invalidLink);
+        if (!cancelled) fail(err, { title: t.errors.invalidLinkTitle, message: t.errors.invalidLink, retry: false });
       });
     return () => {
       cancelled = true;
@@ -125,50 +135,45 @@ export function DepositWidget({ transactionId, token, lang, fiatCurrency, fiatAm
   const back = () => setStep((s) => s - 1);
   const stepProps = { t, draft, onChange: change, onNext: next };
 
+  const shown = ready ? current : 0;
   return (
-    <div className="min-h-dvh sm:flex sm:items-center sm:justify-center sm:p-6">
-      <main
-        lang={code}
-        className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-surface sm:h-[min(780px,calc(100dvh-3rem))] sm:min-h-0 sm:overflow-hidden sm:rounded-2xl sm:border sm:border-line sm:shadow-xl"
-      >
-        <header className="flex items-center justify-between border-b border-line px-5 py-3.5">
-          <div className="flex items-center gap-2">
-            <Isotipo className="h-5 w-auto text-crimson" />
-            <span className="font-display text-2xl leading-none tracking-wide">Lendara</span>
-            <span className="rounded-sm bg-wine px-1.5 py-0.5 font-mono text-[10px] uppercase leading-none text-paper">
-              Sandbox
-            </span>
-          </div>
-          {embed && (
-            <button
-              type="button"
-              onClick={() => close(embed)}
-              aria-label={t.close}
-              className="flex size-9 items-center justify-center rounded-full text-xl text-gray transition hover:bg-paper hover:text-ink"
-            >
-              <span aria-hidden>×</span>
-            </button>
-          )}
-        </header>
+    <div lang={code} className="flex min-h-dvh flex-col bg-surface">
+      <header className="border-b border-line">
+        <div className="mx-auto flex w-full max-w-[560px] items-center justify-between gap-3 px-5 py-4 sm:px-8">
+          <ProductMark href={null} network />
+          {embed && <CloseButton label={t.close} embed={embed} />}
+        </div>
+      </header>
 
-        <div className="px-5 pt-5">
-          <h1 className="text-xl font-semibold">{t.title}</h1>
-          {ready && <Progress t={t} current={current} finished={isTerminal(ready.tx.transaction.status)} />}
+      <main className="mx-auto flex w-full max-w-[560px] flex-1 flex-col gap-6 px-5 py-6 sm:px-8 sm:py-8">
+        <div className="space-y-4">
+          <Progress current={shown} total={t.steps.length} finished={!!ready && isTerminal(ready.tx.transaction.status)} />
+          <div className="space-y-1">
+            <h1 className="font-display text-[32px] leading-10 font-semibold">{t.title}</h1>
+            <p className="text-lg text-gray">
+              {t.stepOf(shown + 1, t.steps.length)} · {t.steps[shown]}
+            </p>
+          </div>
         </div>
 
-        <div key={ready ? current : state.phase} className="flex flex-1 animate-step-in flex-col overflow-y-auto px-5 py-5">
+        <div key={ready ? current : state.phase} className="flex flex-1 animate-step-in flex-col">
           {state.phase === "loading" && (
-            <p role="status" className="text-sm text-gray">
+            <p role="status" className="flex items-center gap-3 text-base text-gray">
+              <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-action-primary border-r-transparent" />
               {t.loading}
             </p>
           )}
 
           {state.phase === "error" && (
-            <div role="alert" className="flex flex-col gap-4">
-              <p className="text-sm">{state.message}</p>
+            <div className="flex flex-1 flex-col gap-6">
+              <Notice tone="error">
+                <p className="font-semibold">{state.title}</p>
+                <p>{state.message}</p>
+              </Notice>
               {state.retry && (
                 <Button
                   type="button"
+                  className="mt-auto w-full"
                   onClick={() => {
                     setState({ phase: "loading" });
                     setAttempt((n) => n + 1);
@@ -190,43 +195,44 @@ export function DepositWidget({ transactionId, token, lang, fiatCurrency, fiatAm
           )}
           {ready && current === STATUS_STEP && <StatusStep tx={ready.tx} t={t} scenario={scenarioFor(draft.cardNumber)} />}
         </div>
-
-        <footer className="flex flex-col items-center gap-0.5 border-t border-line px-5 py-3 text-center text-xs text-gray">
-          <span className="flex items-center gap-1.5">
-            <LockIcon />
-            {t.poweredBy}
-          </span>
-          <span>{t.sandbox}</span>
-        </footer>
       </main>
+
+      <footer className="border-t border-line">
+        <p className="mx-auto w-full max-w-[560px] px-5 py-5 text-sm text-gray sm:px-8">
+          {t.poweredBy}. {t.sandbox}
+        </p>
+      </footer>
     </div>
+  );
+}
+
+function CloseButton({ label, embed }: { label: string; embed: Embed }) {
+  return (
+    <button
+      type="button"
+      onClick={() => close(embed)}
+      aria-label={label}
+      className="flex size-11 items-center justify-center rounded-control text-xl text-gray transition-colors hover:bg-paper hover:text-ink"
+    >
+      <span aria-hidden>✕</span>
+    </button>
   );
 }
 
 const isProcessing = (status: TransactionStatus) =>
   status !== "incomplete" && status !== "pending_user_transfer_start" && !isTerminal(status);
 
-function Progress({ t, current, finished }: { t: Messages; current: number; finished: boolean }) {
-  const total = t.steps.length;
+/** One bar per step, in Ramp's accent (Shield draws its bars in crimson). */
+function Progress({ current, total, finished }: { current: number; total: number; finished: boolean }) {
   return (
-    <div className="mt-3 flex flex-col gap-2">
-      <p className="text-xs text-gray">
-        {t.stepOf(current + 1, total)} · <span className="text-ink">{t.steps[current]}</span>
-      </p>
-      <ol className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
-        {t.steps.map((label, i) => (
-          <li key={label} aria-current={i === current ? "step" : undefined}>
-            <span className="sr-only">{label}</span>
-            <span
-              aria-hidden
-              className={`block h-1 rounded-full transition-colors ${
-                i < current || finished ? "bg-ink" : i === current ? "bg-crimson" : "bg-line"
-              }`}
-            />
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol aria-hidden className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
+      {Array.from({ length: total }, (_, i) => (
+        <li
+          key={i}
+          className={`h-1 rounded-full transition-colors ${i <= current || finished ? "bg-product-ramp" : "bg-line"}`}
+        />
+      ))}
+    </ol>
   );
 }
 

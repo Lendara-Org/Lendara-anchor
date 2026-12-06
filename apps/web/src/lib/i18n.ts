@@ -3,7 +3,8 @@ import type { SandboxScenario } from "./widget-api";
 const en = {
   locale: "en-US",
   title: "Buy USDC",
-  sandbox: "Sandbox · Stellar testnet. No real money moves.",
+  window: "Widget · Lendara Ramp",
+  sandbox: "Test environment: no real money moves.",
   poweredBy: "Secured by Lendara on Stellar",
   close: "Close",
   back: "Back",
@@ -13,7 +14,7 @@ const en = {
   loading: "Loading…",
   amount: {
     currency: "You pay in",
-    amount: "Amount",
+    amount: "You pay",
     rate: "Rate",
     fee: "Fee",
     receive: "You receive",
@@ -70,9 +71,18 @@ const en = {
     expired: "Expired",
     trustline: "Waiting for trustline",
     trustlineHelp: "Add a USDC trustline in your wallet to receive the deposit.",
+    expiredTitle: "The deposit expired",
     outcomes: {
       kyc_rejected: "Your identity could not be verified (KYC). You were not charged.",
       payment_not_received: "We didn't receive the payment in time, so the deposit expired.",
+    } as Partial<Record<SandboxScenario, string>>,
+    outcomeLabels: {
+      kyc_rejected: "Identity rejected",
+      payment_not_received: "Payment not received",
+    } as Partial<Record<SandboxScenario, string>>,
+    outcomeTitles: {
+      kyc_rejected: "We couldn't verify your identity",
+      payment_not_received: "The deposit expired",
     } as Partial<Record<SandboxScenario, string>>,
     tryAgain: "Start a new deposit from your wallet to try again.",
     timeline: ["Payment received", "Sending USDC on Stellar", "Completed"],
@@ -84,6 +94,10 @@ const en = {
     done: "You can close this window.",
   },
   errors: {
+    label: "Couldn't continue",
+    invalidLinkTitle: "This link no longer works",
+    sessionExpiredTitle: "Your session expired",
+    genericTitle: "Something went wrong",
     invalidLink: "This link is invalid, expired or was already used. Start the deposit again from your wallet.",
     sessionExpired: "Your session expired. Start the deposit again from your wallet.",
     generic: "Something went wrong. Try again.",
@@ -96,7 +110,8 @@ export type Messages = typeof en;
 const es: Messages = {
   locale: "es-419",
   title: "Comprar USDC",
-  sandbox: "Sandbox · testnet de Stellar. No se mueve dinero real.",
+  window: "Widget · Lendara Ramp",
+  sandbox: "Entorno de pruebas: no se mueve dinero real.",
   poweredBy: "Protegido por Lendara sobre Stellar",
   close: "Cerrar",
   back: "Atrás",
@@ -106,7 +121,7 @@ const es: Messages = {
   loading: "Cargando…",
   amount: {
     currency: "Pagas en",
-    amount: "Monto",
+    amount: "Pagas",
     rate: "Tasa",
     fee: "Comisión",
     receive: "Recibes",
@@ -163,9 +178,18 @@ const es: Messages = {
     expired: "Vencida",
     trustline: "Esperando trustline",
     trustlineHelp: "Agrega una trustline de USDC en tu wallet para recibir el depósito.",
+    expiredTitle: "El depósito venció",
     outcomes: {
       kyc_rejected: "No pudimos verificar tu identidad (KYC). No se te cobró nada.",
       payment_not_received: "No recibimos el pago a tiempo, así que el depósito venció.",
+    },
+    outcomeLabels: {
+      kyc_rejected: "Identidad rechazada",
+      payment_not_received: "Pago no recibido",
+    },
+    outcomeTitles: {
+      kyc_rejected: "No pudimos verificar tu identidad",
+      payment_not_received: "El depósito venció",
     },
     tryAgain: "Inicia un depósito nuevo desde tu wallet para volver a intentarlo.",
     timeline: ["Pago recibido", "Enviando USDC en Stellar", "Completada"],
@@ -177,6 +201,10 @@ const es: Messages = {
     done: "Ya puedes cerrar esta ventana.",
   },
   errors: {
+    label: "No se pudo continuar",
+    invalidLinkTitle: "Este enlace ya no sirve",
+    sessionExpiredTitle: "Tu sesión venció",
+    genericTitle: "Algo salió mal",
     invalidLink: "Este enlace no es válido, venció o ya se usó. Vuelve a iniciar el depósito desde tu wallet.",
     sessionExpired: "Tu sesión venció. Vuelve a iniciar el depósito desde tu wallet.",
     generic: "Algo salió mal. Inténtalo de nuevo.",

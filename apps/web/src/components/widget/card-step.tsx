@@ -3,7 +3,16 @@
 import { useState } from "react";
 import { cardNumberError, cvcValid, digitsOnly, expiryValid, formatCardNumber, formatExpiry, TEST_CARDS } from "@/lib/card";
 import type { StepProps } from "./draft";
-import { Button, errorProps, Field, inputClass, LockIcon, StepActions, VisaMark } from "./ui";
+import type { SandboxScenario } from "@/lib/widget-api";
+import { Button, errorProps, Field, inputClass, StepActions } from "./ui";
+
+// Each test card is dotted with the color of the outcome it forces (Penpot "Estados del pago").
+const DOT: Record<SandboxScenario, string> = {
+  approved: "bg-success-accent",
+  kyc_rejected: "bg-error-accent",
+  payment_not_received: "bg-warning-accent",
+  delayed: "bg-info-accent",
+};
 
 export function CardStep({ t, draft, onChange, onNext, onBack }: StepProps) {
   const [submitted, setSubmitted] = useState(false);
@@ -27,13 +36,15 @@ export function CardStep({ t, draft, onChange, onNext, onBack }: StepProps) {
 
   return (
     // autoComplete="off": the browser must not offer to fill in a real card.
-    <form onSubmit={submit} noValidate autoComplete="off" className="flex flex-1 flex-col gap-4">
-      <section aria-labelledby="test-cards" className="rounded-lg border border-dashed border-line p-3">
-        <h2 id="test-cards" className="text-sm font-medium">
-          {t.card.testCards}
-        </h2>
-        <p className="mt-0.5 text-xs text-gray">{t.card.testCardsHelp}</p>
-        <ul className="mt-2 grid gap-1">
+    <form onSubmit={submit} noValidate autoComplete="off" className="flex flex-1 flex-col gap-6">
+      <section aria-labelledby="test-cards" className="space-y-3">
+        <div className="space-y-1">
+          <h2 id="test-cards" className="text-xl leading-7 font-semibold">
+            {t.card.testCards}
+          </h2>
+          <p className="text-base text-gray">{t.card.testCardsHelp}</p>
+        </div>
+        <ul className="grid gap-2 sm:grid-cols-2">
           {TEST_CARDS.map((card) => {
             const selected = digitsOnly(draft.cardNumber) === card.number;
             return (
@@ -42,15 +53,13 @@ export function CardStep({ t, draft, onChange, onNext, onBack }: StepProps) {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onChange({ cardNumber: formatCardNumber(card.number) })}
-                  className="flex w-full items-center justify-between gap-3 rounded-md px-2 py-1.5 text-left transition hover:bg-paper aria-pressed:bg-paper"
+                  className="flex min-h-12 w-full flex-col items-start gap-0.5 rounded-xl border border-line bg-surface px-4 py-2.5 text-left transition-colors hover:border-border-control aria-pressed:border-ink aria-pressed:ring-1 aria-pressed:ring-ink"
                 >
-                  <span className="font-mono text-xs">{formatCardNumber(card.number)}</span>
-                  <span className="flex items-center gap-2 text-xs text-gray">
+                  <span className="flex items-center gap-2 text-base font-medium">
+                    <span aria-hidden className={`size-2 rounded-full ${DOT[card.scenario]}`} />
                     {t.card.scenarios[card.scenario]}
-                    <span aria-hidden className={selected ? "text-ink" : "invisible"}>
-                      ✓
-                    </span>
                   </span>
+                  <span className="font-mono text-sm text-gray">{formatCardNumber(card.number)}</span>
                 </button>
               </li>
             );
@@ -59,24 +68,19 @@ export function CardStep({ t, draft, onChange, onNext, onBack }: StepProps) {
       </section>
 
       <Field id="card-number" label={t.card.number} error={numberShown}>
-        <div className="relative">
-          <input
-            id="card-number"
-            inputMode="numeric"
-            autoComplete="off"
-            placeholder="4242 4242 4242 4242"
-            value={draft.cardNumber}
-            onChange={(e) => onChange({ cardNumber: formatCardNumber(e.target.value) })}
-            className={`${inputClass} pr-16 font-mono`}
-            {...errorProps("card-number", numberShown)}
-          />
-          <span className="absolute inset-y-0 right-3 flex items-center">
-            <VisaMark dim={!digitsOnly(draft.cardNumber).startsWith("4")} />
-          </span>
-        </div>
+        <input
+          id="card-number"
+          inputMode="numeric"
+          autoComplete="off"
+          placeholder="4242 4242 4242 4242"
+          value={draft.cardNumber}
+          onChange={(e) => onChange({ cardNumber: formatCardNumber(e.target.value) })}
+          className={`${inputClass} font-mono`}
+          {...errorProps("card-number", numberShown)}
+        />
       </Field>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-4">
         <Field id="expiry" label={t.card.expiry} error={show(errors.expiry)}>
           <input
             id="expiry"
@@ -115,10 +119,7 @@ export function CardStep({ t, draft, onChange, onNext, onBack }: StepProps) {
         />
       </Field>
 
-      <p className="flex items-start gap-2 text-xs text-gray">
-        <LockIcon className="mt-px size-3.5 shrink-0" />
-        {t.card.note}
-      </p>
+      <p className="text-base text-gray">{t.card.note}</p>
 
       <StepActions onBack={onBack} backLabel={t.back}>
         <Button type="submit">{t.continue}</Button>

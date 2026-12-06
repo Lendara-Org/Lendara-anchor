@@ -2,13 +2,13 @@ import type { LandingCopy } from "./types";
 
 export const en: LandingCopy = {
   meta: {
-    title: "Lendara · Local currency to USDC on-ramp on Stellar",
+    title: "Lendara Ramp · Local currency to USDC on-ramp on Stellar",
     description:
       "The Costa Rican colón, Argentine peso and Chilean peso to USDC rail your app doesn't have to build from scratch. Sandbox on Stellar testnet.",
   },
   nav: { docs: "Docs", dashboard: "Dashboard", demo: "Demo" },
   hero: {
-    eyebrow: "Lendara Anchor · Sandbox",
+    eyebrow: "Lendara Ramp · Stellar testnet",
     title: "The local currency to USDC rail your app doesn't have to build from scratch",
     lead: "Your users pay in Costa Rican colones, Argentine pesos or Chilean pesos and receive USDC in their Stellar wallet.",
     points: [
@@ -48,7 +48,7 @@ export const en: LandingCopy = {
   },
   integrate: {
     title: "What you integrate",
-    lead: "You bring the wallet or the app; Lendara brings the rail.",
+    lead: "You bring the wallet or the app; Ramp brings the rail.",
     apps: {
       title: "If you have an app or dApp",
       body: "An SDK for your server and a widget for the browser. Create a session, open the widget and get the result.",
@@ -63,9 +63,9 @@ export const en: LandingCopy = {
     title: "How it works",
     steps: [
       "Your server creates a session for the user's Stellar account.",
-      "The user picks currency and amount in the Lendara widget and sees the quote.",
+      "The user picks currency and amount in the Ramp widget and sees the quote.",
       "They pay with their local method. In the sandbox, with a test card.",
-      "Lendara sends USDC to their wallet and your app gets the final status with the hash.",
+      "Ramp sends USDC to their wallet and your app gets the final status with the hash.",
     ],
   },
   status: {
@@ -87,5 +87,4 @@ export const en: LandingCopy = {
     primary: "Create a project",
     secondary: "Read the quickstart",
   },
-  footer: { sandbox: "Sandbox on Stellar testnet. No real money moves.", source: "Source code" },
 };

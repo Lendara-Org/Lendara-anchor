@@ -19,12 +19,12 @@ export const chrome: DocChrome = {
 
 export const pages: Record<DocSlug, DocPage> = {
   "": {
-    title: "Lendara sandbox",
+    title: "Lendara Ramp sandbox",
     description: "An embeddable fiat → USDC on-ramp on Stellar testnet, for Costa Rica, Argentina and Chile.",
     body: () => (
       <>
         <P>
-          Lendara lets your users pay in their local currency (CRC, ARS or CLP) and receive USDC in their Stellar wallet.
+          Lendara Ramp lets your users pay in their local currency (CRC, ARS or CLP) and receive USDC in their Stellar wallet.
           This sandbox runs the whole flow on <strong>Stellar testnet</strong> with simulated fiat rails, so you can
           integrate and test every path without real money.
         </P>
@@ -46,9 +46,9 @@ export const pages: Record<DocSlug, DocPage> = {
         <H2 id="how-it-works">How a deposit works</H2>
         <List ordered>
           <li>Your server creates a session for the user&apos;s Stellar account and gets a one-time widget URL.</li>
-          <li>The browser opens the Lendara widget (modal or popup).</li>
+          <li>The browser opens the Ramp widget (modal or popup).</li>
           <li>The user picks currency and amount, sees the quote and pays with a test card.</li>
-          <li>Lendara sends USDC on testnet to the user&apos;s account and your app is notified.</li>
+          <li>Ramp sends USDC on testnet to the user&apos;s account and your app is notified.</li>
         </List>
         <H2 id="start">Start here</H2>
         <List>
@@ -65,7 +65,7 @@ export const pages: Record<DocSlug, DocPage> = {
             : create a project and get your API key.
           </li>
           <li>
-            <A href={DEMO_URL}>Live demo</A>: an example app that uses Lendara.
+            <A href={DEMO_URL}>Live demo</A>: an example app that integrates Ramp.
           </li>
           <li>
             <A href={REPO_URL}>Source code</A> on GitHub.
@@ -178,8 +178,8 @@ any status → error`}
           rows={[
             [<C key="s">incomplete</C>, "Session created; the user hasn't confirmed the amount."],
             [<C key="s">pending_user_transfer_start</C>, "Amount confirmed; waiting for the (simulated) payment."],
-            [<C key="s">pending_anchor</C>, "Payment received; Lendara is preparing the USDC transfer."],
-            [<C key="s">pending_trust</C>, "The account has no USDC trustline. Lendara retries for one hour."],
+            [<C key="s">pending_anchor</C>, "Payment received; Ramp is preparing the USDC transfer."],
+            [<C key="s">pending_trust</C>, "The account has no USDC trustline. Ramp retries for one hour."],
             [<C key="s">pending_stellar</C>, "USDC transaction submitted to Stellar."],
             [<C key="s">completed</C>, <>USDC delivered; <C>stellar_transaction_id</C> has the hash.</>],
             [<C key="s">expired</C>, "The payment never arrived."],
@@ -198,7 +198,7 @@ any status → error`}
 
   widget: {
     title: "Widget (@lendara/widget)",
-    description: "Open the Lendara checkout over your page and follow the deposit.",
+    description: "Open the Ramp checkout over your page and follow the deposit.",
     body: () => (
       <>
         <Code code="npm i @lendara/widget" />
@@ -298,10 +298,10 @@ const project = await lendara.getProject();`}
 
   wallets: {
     title: "For wallets (SEP-1, 10, 24)",
-    description: "Any SEP-24 wallet can use Lendara without extra code.",
+    description: "Any SEP-24 wallet can use Ramp without extra code.",
     body: () => (
       <>
-        <P>Lendara is a standard Stellar anchor. Point your wallet to its home domain:</P>
+        <P>Ramp is a standard Stellar anchor. Point your wallet to its home domain:</P>
         <Table
           head={["", "URL"]}
           rows={[
