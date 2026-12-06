@@ -99,7 +99,7 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
   const fiat = (value: string) => `${Number(value).toLocaleString(locale)} ${currency}`;
 
   return (
-    <section aria-labelledby="store-title" className="rounded-2xl border border-line bg-surface shadow-sm">
+    <section aria-labelledby="store-title" className="rounded-2xl border border-line bg-surface">
       <div className="border-b border-line px-6 py-6 sm:px-8">
         <h1 id="store-title" className="text-2xl font-semibold tracking-tight text-ink">
           {t.title}
@@ -114,9 +114,9 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
               type="button"
               onClick={createWallet}
               disabled={creating}
-              className="flex h-12 items-center justify-center gap-2 rounded-lg bg-ink text-sm font-medium text-paper transition hover:bg-ink/90 disabled:opacity-60"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-control bg-action-primary text-lg font-semibold text-text-inverse transition-colors enabled:hover:bg-action-primary-hover enabled:active:bg-action-primary-pressed disabled:bg-action-disabled disabled:text-action-disabled-text"
             >
-              {creating && <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-crimson" />}
+              {creating && <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-current" />}
               {creating ? t.wallet.creating : t.wallet.create}
             </button>
             <p className="text-center text-xs text-gray">{t.wallet.createHint}</p>
@@ -140,7 +140,7 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
               autoComplete="off"
               aria-invalid={showInvalid}
               aria-describedby={showInvalid ? "account-error" : undefined}
-              className="h-11 rounded-lg border border-line px-3 font-mono text-xs text-ink outline-none transition focus:border-ink aria-invalid:border-error"
+              className="min-h-12 rounded-control border border-border-control px-3 font-mono text-xs text-ink outline-none transition-colors focus:border-ink aria-invalid:border-error"
             />
             {showInvalid && (
               <p id="account-error" className="text-sm text-error">
@@ -201,7 +201,7 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
       </Step>
 
       <Step n={2} title={t.amount.step}>
-        <div role="radiogroup" aria-label={t.amount.step} className="grid grid-cols-3 gap-1 rounded-lg bg-paper p-1">
+        <div role="radiogroup" aria-label={t.amount.step} className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-surface p-1">
           {(Object.keys(RATES) as Currency[]).map((c) => (
             <button
               key={c}
@@ -212,8 +212,8 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
                 setCurrency(c);
                 setAmount(PRESETS[c][1]!);
               }}
-              className={`h-9 rounded-md font-mono text-sm transition ${
-                currency === c ? "bg-surface text-ink shadow-sm" : "text-gray hover:text-ink"
+              className={`min-h-12 rounded-lg text-base transition-colors ${
+                currency === c ? "bg-ink text-paper" : "text-gray hover:text-ink"
               }`}
             >
               {c}
@@ -227,8 +227,10 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
               type="button"
               aria-pressed={amount === a}
               onClick={() => setAmount(a)}
-              className={`h-11 rounded-lg border font-mono text-sm transition ${
-                amount === a ? "border-ink text-ink" : "border-line text-gray hover:border-ink/40 hover:text-ink"
+              className={`h-12 rounded-control font-medium tabular-nums text-sm transition-colors ${
+                amount === a
+                  ? "border border-ink text-ink ring-1 ring-ink"
+                  : "border border-line text-gray hover:border-border-control hover:text-ink"
               }`}
             >
               {Number(a).toLocaleString(locale)}
@@ -255,7 +257,7 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
           type="button"
           onClick={addFunds}
           disabled={!canPay}
-          className="h-12 w-full rounded-lg bg-ink text-sm font-medium text-paper transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="min-h-12 w-full rounded-control bg-action-primary text-lg font-semibold text-text-inverse transition-colors enabled:hover:bg-action-primary-hover enabled:active:bg-action-primary-pressed disabled:cursor-not-allowed disabled:bg-action-disabled disabled:text-action-disabled-text"
         >
           {opening ? t.opening : t.pay(fiat(amount))}
         </button>
@@ -333,7 +335,7 @@ function TrustlineHelp({
   onCreateWallet: () => void;
 }) {
   return (
-    <div role="note" className="rounded-lg border border-wine/40 bg-paper p-4 text-sm text-ink">
+    <div role="note" className="rounded-xl border border-l-4 border-warning-accent bg-surface p-4 text-sm text-ink">
       <p className="font-medium">{t.trust.title}</p>
       <p className="mt-2 leading-relaxed text-gray">{t.trust.why}</p>
 
