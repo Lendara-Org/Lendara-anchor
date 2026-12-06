@@ -182,7 +182,7 @@ export function Landing({ lang, t }: { lang: DocLang; t: LandingCopy }) {
 
         <section aria-labelledby="final" className="developer-banner">
           <div className="developer-banner-panel">
-            <p className="text-base font-medium text-product-ramp lg:text-lg">{t.hero.eyebrow}</p>
+            <p className="text-base font-medium text-product-ramp lg:text-lg">{t.final.eyebrow}</p>
             <h2 id="final" className="max-w-[880px] text-[32px] leading-[40px] font-semibold tracking-[-0.035em] sm:text-[48px] sm:leading-[56px] lg:text-[56px] lg:leading-[64px]">
               {t.final.title}
             </h2>
