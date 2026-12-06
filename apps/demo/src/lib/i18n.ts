@@ -1,3 +1,4 @@
+import { NUMBER_LOCALE } from "./format";
 export type Lang = "es" | "en";
 
 // Fictitious app that integrates Lendara.
@@ -134,4 +135,4 @@ const es: Messages = {
 };
 
 export const messages: Record<Lang, Messages> = { es, en };
-export const locales: Record<Lang, string> = { es: "es-CR", en: "en-US" };
+export const locales: Record<Lang, string> = NUMBER_LOCALE;

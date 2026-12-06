@@ -13,7 +13,7 @@ export function CopyButton({ value, label, copied }: { value: string; label: str
           setTimeout(() => setDone(false), 1500);
         })
       }
-      className="h-7 shrink-0 rounded-md border border-line bg-surface px-2.5 text-xs text-ink transition hover:border-ink"
+      className="hit-target h-7 shrink-0 rounded-md border border-line bg-surface px-2.5 text-xs text-ink transition hover:border-ink"
     >
       {done ? copied : label}
     </button>

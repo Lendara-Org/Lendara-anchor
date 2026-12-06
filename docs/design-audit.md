@@ -584,6 +584,11 @@ Responder las preguntas abiertas P-1 a P-6. Sin P-1 y P-2 no se puede cerrar la 
 - **Commit `fix(demo)`:** mismo formateador y objetivos de 44 px.
 - **Aceptación:** recorrer widget y dashboard solo con teclado y ver siempre el foco; el mismo monto se escribe igual
   en landing, widget, demo, dashboard y Penpot.
+- **Estado (2026-12-05):** hecho en la rama `fix/web-a11y-format`. Montos con `formatAmount` y `es-AR`
+  ("25.000,50") en landing, widget, dashboard y demo; anillo de foco en los campos (probado con Tab en la demo);
+  tarjetas de prueba con borde de control; áreas de toque de 44 px con `.hit-target` (idioma, hash del hero,
+  "Copiar" de dashboard y demo, link al dashboard en la demo). Además, la demo se ensanchaba a 517 px en móvil por
+  el panel de código: ahora mide 390 px y el código se desplaza dentro de su caja.
 
 ### Fase 6 · Pulido de marca (`refactor/web-brand-tokens`) · P2
 - Tokens de escena (H-R10); `--color-product-shield` (H-S3); Penpot: fuente Inter, librería de colores (H-P2, H-P4);
@@ -603,7 +608,7 @@ home ve que cambió de producto (acento, links) pero no de lugar (mismo lockup, 
 Recomendación: **"Testnet"** en el badge de todos los productos (es la red y es cierto para los tres). "Sandbox"
 sigue en el texto de Ramp y en el CTA "Probar el sandbox". Si el equipo prefiere "Sandbox", que Shield también lo use.
 
-**P-3 · ¿Qué formato de montos usamos en español?**
+**P-3 · ¿Qué formato de montos usamos en español?** · ✅ Decidido el 2026-12-05: `25.000,50`.
 Recomendación: punto de miles y coma decimal (`25.000,50`), como ya está en Penpot y en las docs, en todos los
 productos, con un único helper. Lo entienden igual en Costa Rica, Argentina y Chile; el espacio de `es-CR` se ve raro en
 números grandes y la coma de miles de `es-419` se confunde con decimales.

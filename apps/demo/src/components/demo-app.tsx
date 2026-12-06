@@ -39,7 +39,8 @@ export function DemoApp({ horizonUrl, usdcIssuer, dashboardUrl }: Props) {
           </div>
         </div>
       </header>
-      <main className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:py-14">
+      {/* minmax(0,1fr) also on mobile: the code panels scroll inside instead of widening the page. */}
+      <main className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-start gap-8 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:py-14">
         <Store t={t} lang={lang} horizonUrl={horizonUrl} usdcIssuer={usdcIssuer} />
         <CodePanel t={t} dashboardUrl={dashboardUrl} />
       </main>

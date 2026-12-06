@@ -3,6 +3,7 @@
 import { Lendara, type Transaction } from "@lendara/widget";
 import { useEffect, useState, type ReactNode } from "react";
 import { locales, type Lang, type Messages } from "@/lib/i18n";
+import { formatAmount } from "@/lib/format";
 import { estimateUsdc, RATES, type Currency } from "@/lib/rates";
 import { CopyButton } from "./copy-button";
 
@@ -102,7 +103,7 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
     }
   }
 
-  const fiat = (value: string) => `${Number(value).toLocaleString(locale)} ${currency}`;
+  const fiat = (value: string) => `${formatAmount(value, locale)} ${currency}`;
 
   return (
     <section aria-labelledby="store-title" className="rounded-2xl border border-line bg-surface">
@@ -146,7 +147,7 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
               autoComplete="off"
               aria-invalid={showInvalid}
               aria-describedby={showInvalid ? "account-error" : undefined}
-              className="min-h-12 rounded-control border border-border-control px-3 font-mono text-xs text-ink outline-none transition-colors focus:border-ink aria-invalid:border-error"
+              className="min-h-12 rounded-control border border-border-control px-3 font-mono text-xs text-ink outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 transition-colors focus:border-ink aria-invalid:border-error"
             />
             {showInvalid && (
               <p id="account-error" className="text-sm text-error">
@@ -186,7 +187,7 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
                 {balance === "loading"
                   ? t.wallet.checking
                   : typeof balance === "object"
-                    ? `${Number(balance.usdc).toLocaleString(locale, { maximumFractionDigits: 7 })} USDC`
+                    ? `${formatAmount(balance.usdc, locale, 7)} USDC`
                     : "—"}
               </span>
             </div>
@@ -239,7 +240,7 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
                   : "border border-line text-gray hover:border-border-control hover:text-ink"
               }`}
             >
-              {Number(a).toLocaleString(locale)}
+              {formatAmount(a, locale, 0)}
             </button>
           ))}
         </div>
@@ -251,7 +252,7 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
           <div className="flex justify-between border-t border-line px-4 py-3">
             <dt className="text-gray">{t.amount.estimate}</dt>
             <dd className="font-mono font-medium text-ink">
-              {estimateUsdc(currency, amount).toLocaleString(locale, { maximumFractionDigits: 2 })} USDC
+              {formatAmount(estimateUsdc(currency, amount), locale)} USDC
             </dd>
           </div>
         </dl>
@@ -278,7 +279,7 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
             </span>
             <div className="text-sm">
               <p className="font-medium text-ink">
-                {t.result.received(Number(result.tx.amount_out ?? 0).toLocaleString(locale, { maximumFractionDigits: 7 }))}
+                {t.result.received(formatAmount(result.tx.amount_out ?? 0, locale, 7))}
               </p>
               {result.tx.stellar_transaction_id && (
                 <a

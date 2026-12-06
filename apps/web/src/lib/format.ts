@@ -1,6 +1,16 @@
 import type { TransactionStatus } from "./widget-api";
 
-export function formatAmount(value: string, locale: string, maxDecimals = 2): string {
+/**
+ * One way to write amounts in every Lendara product (docs/design-audit.md P-3):
+ * Spanish "25.000,50" (dot for thousands, comma for decimals, the same in Costa Rica,
+ * Argentina and Chile), English "25,000.50". es-AR is only the Intl locale that
+ * produces that format; es-ES leaves 4-digit numbers ungrouped ("1000").
+ * apps/demo/src/lib/format.ts is a copy: change both.
+ */
+export const NUMBER_LOCALE = { es: "es-AR", en: "en-US" } as const;
+
+/** Fiat with 2 decimals, USDC with up to 7 (pass maxDecimals = 7); whole numbers with 0. */
+export function formatAmount(value: string | number, locale: string, maxDecimals = 2): string {
   return new Intl.NumberFormat(locale, {
     minimumFractionDigits: Math.min(2, maxDecimals),
     maximumFractionDigits: maxDecimals,

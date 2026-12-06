@@ -31,7 +31,7 @@ export const es: LandingCopy = {
     hash: "Hash",
     explorer: "Ver en el explorador",
     caption: "Depósito hecho desde la demo en Stellar testnet. Puedes comprobar el hash.",
-    locale: "es-CR",
+    locale: "es-AR", // NUMBER_LOCALE.es in lib/format.ts: "25.000,50"
   },
   verifiable: {
     title: "Lo que recibe tu app",

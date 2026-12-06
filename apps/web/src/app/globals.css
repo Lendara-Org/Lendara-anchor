@@ -106,3 +106,18 @@
     transition-duration: 0ms !important;
   }
 }
+
+/* Touch targets of at least 44 × 44 px (WCAG 2.5.8, docs/design-audit.md H-A2) for small
+   controls, without changing how they look: an invisible, centered hit area. */
+.hit-target {
+  position: relative;
+}
+.hit-target::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}

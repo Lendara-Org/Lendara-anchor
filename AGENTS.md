@@ -292,6 +292,11 @@ cualquier estado → error (con `message`)
   en el header, eyebrows, subrayado activo, barras y punto de "Procesando" en vino). El copy dice "Ramp" (o "Lendara
   Ramp" la primera vez) donde el producto hace algo; "Lendara" queda para la empresa, el emisor del USDC de prueba y
   el pie del widget ("Procesado por Lendara en Stellar testnet"). La demo es la app de un integrador: su header dice solo "Demo".
+- **Montos:** un solo formato en todos los productos, con `formatAmount` y `NUMBER_LOCALE` (`apps/web/src/lib/format.ts`;
+  la demo tiene una copia en `apps/demo/src/lib/format.ts`: si cambia, actualizar ambos). Español `25.000,50`
+  (locale `es-AR`; `es-ES` no agrupa los miles de 4 cifras), inglés `25,000.50`. Fiat con 2 decimales, USDC hasta 7.
+- **Accesibilidad:** los campos muestran un anillo de foco (`focus-visible:ring-2 ring-focus-ring`), nunca solo un
+  cambio de borde. Los controles chicos llevan `.hit-target` (área de toque de 44 px sin cambiar cómo se ven).
 - **Idiomas:** el widget, la demo, las docs y la landing son **es/en**. Copy en español con **tuteo**. El dashboard está
   en inglés.
 - **Widget** (`/widget/[id]`): checkout tipo modal con 5 pasos (Monto → Tus datos → Pago → Revisar → Estado). Datos

@@ -53,7 +53,7 @@ export function CardStep({ t, draft, onChange, onNext, onBack }: StepProps) {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onChange({ cardNumber: formatCardNumber(card.number) })}
-                  className="flex min-h-12 w-full flex-col items-start gap-0.5 rounded-xl border border-line bg-surface px-4 py-2.5 text-left transition-colors hover:border-border-control aria-pressed:border-ink aria-pressed:ring-1 aria-pressed:ring-ink"
+                  className="flex min-h-12 w-full flex-col items-start gap-0.5 rounded-xl border border-border-control bg-surface px-4 py-2.5 text-left transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:ring-1 aria-pressed:ring-ink"
                 >
                   <span className="flex items-center gap-2 text-base font-medium">
                     <span aria-hidden className={`size-2 rounded-full ${DOT[card.scenario]}`} />

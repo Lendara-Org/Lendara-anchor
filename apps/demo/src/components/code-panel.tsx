@@ -46,7 +46,7 @@ export function CodePanel({ t, dashboardUrl }: { t: Messages; dashboardUrl: stri
       <Snippet title={t.code.browser} code={BROWSER} t={t} />
       <p className="text-sm text-gray">
         {t.code.keyHint}{" "}
-        <a href={dashboardUrl} target="_blank" rel="noreferrer" className="text-ink underline">
+        <a href={dashboardUrl} target="_blank" rel="noreferrer" className="hit-target text-ink underline">
           {t.code.dashboard}
         </a>
       </p>
