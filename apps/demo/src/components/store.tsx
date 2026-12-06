@@ -87,10 +87,16 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
           setResult({ kind: "completed", tx });
           setVersion((v) => v + 1);
         },
-        onError: (err) => setResult({ kind: "failed", message: err.message }),
+        // The API's message is technical and in English: it goes to the event log,
+        // the shopper sees a message in their language.
+        onError: (err) => {
+          setEvents((e) => [...e, `onError · ${err.message}`]);
+          setResult({ kind: "failed", message: t.paymentError });
+        },
       });
     } catch (err) {
-      setResult({ kind: "failed", message: err instanceof Error ? err.message : t.startError });
+      if (err instanceof Error && err.message !== t.startError) setEvents((e) => [...e, `/api/session · ${err.message}`]);
+      setResult({ kind: "failed", message: t.startError });
     } finally {
       setOpening(false);
     }
@@ -297,11 +303,16 @@ export function Store({ t, lang, horizonUrl, usdcIssuer }: Props) {
           <div className="mt-5 rounded-lg bg-paper p-4">
             <p className="text-xs font-medium uppercase tracking-wider text-gray">{t.events}</p>
             <ol className="mt-2 flex flex-col gap-1 font-mono text-xs text-ink">
-              {events.map((e, i) => (
-                <li key={`${i}-${e}`}>
-                  <span className="text-gray">onStatus ·</span> {e}
-                </li>
-              ))}
+              {events.map((e, i) => {
+                // Statuses come bare; errors carry their source ("onError · …").
+                const cut = e.indexOf(" · ");
+                const [source, text] = cut < 0 ? ["onStatus", e] : [e.slice(0, cut), e.slice(cut + 3)];
+                return (
+                  <li key={`${i}-${e}`}>
+                    <span className="text-gray">{source} ·</span> {text}
+                  </li>
+                );
+              })}
             </ol>
           </div>
         )}
