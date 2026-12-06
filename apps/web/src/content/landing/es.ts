@@ -11,14 +11,9 @@ export const es: LandingCopy = {
     eyebrow: "Lendara Ramp · Testnet de Stellar",
     title: "El riel de moneda local a USDC que tu app no tiene que construir desde cero",
     lead: "Tus usuarios pagan en colones, pesos argentinos o pesos chilenos y reciben USDC en su wallet de Stellar.",
-    points: [
-      "Cotización que no cambia entre que pides y confirmas.",
-      "Estado real de cada transferencia: nunca un silencio preguntándote si llegó.",
-    ],
     primary: "Crear un proyecto de prueba",
     secondary: "Leer los docs",
     tertiary: "Ver la demo",
-    footnote: "Testnet hoy. Costa Rica, Argentina y Chile desde el primer día.",
   },
   transfer: {
     label: "Transferencia",
@@ -27,6 +22,7 @@ export const es: LandingCopy = {
       processing: "Procesando",
       sending: "Enviando en Stellar",
       completed: "Completada",
+      expired: "Vencida",
       error: "Error",
     },
     paid: "Pagaste",
@@ -38,7 +34,7 @@ export const es: LandingCopy = {
     locale: "es-CR",
   },
   verifiable: {
-    title: "Siempre sabes en qué paso está cada depósito",
+    title: "Lo que recibe tu app",
     items: [
       { title: "Cotización congelada", body: "La tasa que ve tu usuario es la que se aplica al confirmar, no una promesa que cambia." },
       { title: "Cada cambio de estado, en tu app", body: "En el navegador, con los callbacks del widget. En tu servidor, con GET /v1/transactions/{id}." },
@@ -57,16 +53,27 @@ export const es: LandingCopy = {
       title: "Si tienes una wallet de Stellar",
       body: "Endpoints estándar de anchor: SEP-1, SEP-10 y depósitos SEP-24. Cualquier wallet compatible funciona sin código extra.",
     },
-    cta: "Ver el inicio rápido",
   },
   how: {
     title: "Cómo funciona",
     steps: [
-      "Tu servidor crea una sesión para la cuenta de Stellar del usuario.",
-      "El usuario elige moneda y monto en el widget de Ramp y ve la cotización.",
-      "Paga con su medio local. En el sandbox, con una tarjeta de prueba.",
-      "Ramp envía USDC a su wallet y tu app recibe el estado final con el hash.",
+      { who: "Tu servidor", text: "Crea una sesión para la cuenta de Stellar del usuario." },
+      { who: "El widget de Ramp", text: "Se abre en tu app. El usuario elige moneda y monto y ve la cotización." },
+      { who: "Tu usuario", text: "Paga con su medio local. En el sandbox, con una tarjeta de prueba." },
+      { who: "Ramp", text: "Envía USDC a su wallet. Tu app recibe el estado final con el hash." },
     ],
+  },
+  cards: {
+    title: "Prueba cada resultado antes de integrar",
+    lead: "Cada tarjeta de prueba fuerza un final distinto. Así ves cómo responde tu app cuando algo sale mal.",
+    outcomes: {
+      approved: "El pago se aprueba y los USDC llegan a la wallet.",
+      kyc_rejected: "La verificación de identidad falla. No se cobra nada.",
+      payment_not_received: "El pago nunca llega y el depósito vence.",
+      delayed: "Queda 30 segundos procesando y después se completa.",
+    },
+    pills: { approved: "Completada", kyc_rejected: "Error", payment_not_received: "Vencida", delayed: "Procesando" },
+    more: "Ver las tarjetas de prueba en los docs",
   },
   status: {
     title: "Estado actual",
