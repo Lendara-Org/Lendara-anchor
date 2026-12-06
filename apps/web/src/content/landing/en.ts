@@ -11,14 +11,9 @@ export const en: LandingCopy = {
     eyebrow: "Lendara Ramp · Stellar testnet",
     title: "The local currency to USDC rail your app doesn't have to build from scratch",
     lead: "Your users pay in Costa Rican colones, Argentine pesos or Chilean pesos and receive USDC in their Stellar wallet.",
-    points: [
-      "A quote that doesn't change between asking and confirming.",
-      "The real status of every transfer: never a silence wondering if it arrived.",
-    ],
     primary: "Create a test project",
     secondary: "Read the docs",
     tertiary: "See the demo",
-    footnote: "Testnet today. Costa Rica, Argentina and Chile from day one.",
   },
   transfer: {
     label: "Transfer",
@@ -27,6 +22,7 @@ export const en: LandingCopy = {
       processing: "Processing",
       sending: "Sending on Stellar",
       completed: "Completed",
+      expired: "Expired",
       error: "Error",
     },
     paid: "You paid",
@@ -38,7 +34,7 @@ export const en: LandingCopy = {
     locale: "en-US",
   },
   verifiable: {
-    title: "You always know which step each deposit is in",
+    title: "What your app receives",
     items: [
       { title: "Frozen quote", body: "The rate your user sees is the rate applied on confirmation, not a promise that changes." },
       { title: "Every status change, in your app", body: "In the browser through the widget callbacks. On your server through GET /v1/transactions/{id}." },
@@ -57,16 +53,27 @@ export const en: LandingCopy = {
       title: "If you have a Stellar wallet",
       body: "Standard anchor endpoints: SEP-1, SEP-10 and SEP-24 deposits. Any compatible wallet works with no extra code.",
     },
-    cta: "Read the quickstart",
   },
   how: {
     title: "How it works",
     steps: [
-      "Your server creates a session for the user's Stellar account.",
-      "The user picks currency and amount in the Ramp widget and sees the quote.",
-      "They pay with their local method. In the sandbox, with a test card.",
-      "Ramp sends USDC to their wallet and your app gets the final status with the hash.",
+      { who: "Your server", text: "Creates a session for the user's Stellar account." },
+      { who: "The Ramp widget", text: "Opens in your app. The user picks currency and amount and sees the quote." },
+      { who: "Your user", text: "Pays with their local method. In the sandbox, with a test card." },
+      { who: "Ramp", text: "Sends USDC to their wallet. Your app gets the final status with the hash." },
     ],
+  },
+  cards: {
+    title: "Try every outcome before you integrate",
+    lead: "Each test card forces a different ending, so you see how your app reacts when something goes wrong.",
+    outcomes: {
+      approved: "The payment is approved and the USDC reaches the wallet.",
+      kyc_rejected: "Identity verification fails. Nothing is charged.",
+      payment_not_received: "The payment never arrives and the deposit expires.",
+      delayed: "It stays processing for 30 seconds, then completes.",
+    },
+    pills: { approved: "Completed", kyc_rejected: "Error", payment_not_received: "Expired", delayed: "Processing" },
+    more: "See the test cards in the docs",
   },
   status: {
     title: "Current status",

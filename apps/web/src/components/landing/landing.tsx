@@ -1,18 +1,35 @@
 import Link from "next/link";
 import type { LandingCopy } from "@/content/landing/types";
 import type { DocLang } from "@/lib/docs";
-import { API_URL } from "@/lib/site";
+import { TEST_CARDS, formatCardNumber } from "@/lib/card";
+import type { StatusTone } from "@/lib/format";
+import { API_URL, DEMO_URL } from "@/lib/site";
+import type { SandboxScenario } from "@/lib/widget-api";
 import { SiteFooter } from "../brand/site-footer";
 import { SiteHeader } from "../brand/site-header";
 import { StatusPill } from "../widget/ui";
 import { TransferCard } from "./transfer-card";
 
 /*
- * Same structure and recipes as Lendara Shield's landing
- * (lendara-shield apps/web/src/app/[lang]/page.tsx): white page, hero with a
- * scene, bordered sections, the developer banner and a plain footer.
+ * Shield's recipes (white page, hero with a scene, bordered sections, the developer
+ * banner), with Ramp's own order (docs/design-audit.md H-R2): what happens, how to
+ * plug in, the test cards only Ramp has, what your app receives, status and the banner.
  * Only the accent is Ramp's own (vino instead of Shield's crimson).
  */
+
+// The widget's test-card dots and the status each card ends in (card-step.tsx).
+const CARD_DOT: Record<SandboxScenario, string> = {
+  approved: "bg-success-accent",
+  kyc_rejected: "bg-error-accent",
+  payment_not_received: "bg-warning-accent",
+  delayed: "bg-info-accent",
+};
+const CARD_TONE: Record<SandboxScenario, StatusTone> = {
+  approved: "completed",
+  kyc_rejected: "failed",
+  payment_not_received: "expired",
+  delayed: "processing",
+};
 
 const PRIMARY =
   "inline-flex min-h-14 items-center justify-center rounded-full bg-action-primary px-7 py-4 text-lg font-semibold text-text-inverse transition-colors hover:bg-action-primary-hover active:bg-action-primary-pressed";
@@ -41,6 +58,10 @@ export function Landing({ lang, t }: { lang: DocLang; t: LandingCopy }) {
               <Link href={docs} className={SECONDARY}>
                 {t.hero.secondary}
               </Link>
+              {/* The demo is the best proof: a real deposit on testnet. */}
+              <a href={DEMO_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-14 items-center px-3 text-lg font-semibold text-action-primary hover:text-action-primary-hover">
+                {t.hero.tertiary} ↗
+              </a>
             </div>
           </div>
           <div className="payment-hero-visual">
@@ -49,7 +70,28 @@ export function Landing({ lang, t }: { lang: DocLang; t: LandingCopy }) {
           </div>
         </section>
 
-        {/* "Two ways in", as in Shield: an app or a wallet. */}
+        {/* First the flow, then how to plug in: each step says who does it. */}
+        <section aria-labelledby="how" className="space-y-8 border-t border-line pt-12 lg:pt-16">
+          <h2 id="how" className={SECTION_TITLE}>
+            {t.how.title}
+          </h2>
+          {/* Shield's step marks (components/deposit/intent-progress.tsx). */}
+          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {t.how.steps.map((step, i) => (
+              <li key={step.who} className="flex gap-3">
+                <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line text-sm text-gray">
+                  {i + 1}
+                </span>
+                <div className="space-y-1">
+                  <p className="text-base font-semibold text-product-ramp">{step.who}</p>
+                  <p className="text-lg leading-8">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Two ways to plug in: an app or a wallet. */}
         <section aria-labelledby="integrate" className="space-y-8 border-t border-line pt-12 lg:pt-16">
           <div className="space-y-3">
             <h2 id="integrate" className={SECTION_TITLE}>
@@ -104,6 +146,31 @@ export function Landing({ lang, t }: { lang: DocLang; t: LandingCopy }) {
           </div>
         </section>
 
+        {/* Only Ramp has this: the test cards that force each ending (AGENTS.md §6). */}
+        <section aria-labelledby="cards" className="space-y-8 border-t border-line pt-12 lg:pt-16">
+          <div className="space-y-3">
+            <h2 id="cards" className={SECTION_TITLE}>
+              {t.cards.title}
+            </h2>
+            <p className="max-w-[880px] text-lg leading-8 text-gray">{t.cards.lead}</p>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
+            {TEST_CARDS.map(({ number, scenario }) => (
+              <li key={number} className="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${CARD_DOT[scenario]}`} />
+                  <StatusPill tone={CARD_TONE[scenario]}>{t.cards.pills[scenario]}</StatusPill>
+                </div>
+                <p className="font-mono text-lg tracking-wide whitespace-nowrap">{formatCardNumber(number)}</p>
+                <p className="text-base leading-7 text-gray">{t.cards.outcomes[scenario]}</p>
+              </li>
+            ))}
+          </ul>
+          <Link href={`${docs}/test-cards`} className="inline-flex min-h-11 items-center text-lg font-semibold text-action-primary hover:text-action-primary-hover">
+            {t.cards.more} →
+          </Link>
+        </section>
+
         <section aria-labelledby="verifiable" className="space-y-8 border-t border-line pt-12 lg:pt-16">
           <h2 id="verifiable" className={SECTION_TITLE}>
             {t.verifiable.title}
@@ -120,29 +187,14 @@ export function Landing({ lang, t }: { lang: DocLang; t: LandingCopy }) {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <p className="text-base text-gray">{t.verifiable.statesTitle}</p>
             <div className="flex flex-wrap gap-2">
-              <StatusPill tone="expired">{t.transfer.states.pending}</StatusPill>
+              {/* Same tones as the widget and the dashboard: yellow is only "expired". */}
+              <StatusPill tone="processing">{t.transfer.states.pending}</StatusPill>
               <StatusPill tone="processing">{t.transfer.states.processing}</StatusPill>
               <StatusPill tone="completed">{t.transfer.states.completed}</StatusPill>
+              <StatusPill tone="expired">{t.transfer.states.expired}</StatusPill>
               <StatusPill tone="failed">{t.transfer.states.error}</StatusPill>
             </div>
           </div>
-        </section>
-
-        <section aria-labelledby="how" className="space-y-8 border-t border-line pt-12 lg:pt-16">
-          <h2 id="how" className={SECTION_TITLE}>
-            {t.how.title}
-          </h2>
-          {/* Shield's step marks (components/deposit/intent-progress.tsx). */}
-          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {t.how.steps.map((step, i) => (
-              <li key={step} className="flex gap-3">
-                <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line text-sm text-gray">
-                  {i + 1}
-                </span>
-                <p className="text-lg leading-8">{step}</p>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <section aria-labelledby="status" className="space-y-8 border-t border-line pt-12 lg:pt-16">
