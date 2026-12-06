@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { LandingCopy } from "@/content/landing/types";
 import { explorerTxUrl, shorten } from "@/lib/format";
 import { Isotipo } from "../brand/isotipo";
+import { formatAmount } from "@/lib/format";
 
 // A real deposit made from the demo on Stellar testnet.
 const EXAMPLE = {
@@ -32,8 +33,7 @@ export function TransferCard({ t, initial = "pending" }: { t: LandingCopy["trans
   }, []);
 
   const done = step === "completed";
-  const fmt = (n: number, digits: number) =>
-    n.toLocaleString(t.locale, { minimumFractionDigits: 2, maximumFractionDigits: digits });
+  const fmt = (n: number, digits: number) => formatAmount(n, t.locale, digits);
 
   return (
     <figure className="payment-illustration">
@@ -73,7 +73,7 @@ export function TransferCard({ t, initial = "pending" }: { t: LandingCopy["trans
             rel="noreferrer"
             aria-disabled={!done}
             title={t.explorer}
-            className={`font-mono text-sm underline decoration-line underline-offset-4 transition-opacity duration-500 hover:decoration-ink ${done ? "" : "pointer-events-none opacity-30"}`}
+            className={`hit-target inline-block font-mono text-sm underline decoration-line underline-offset-4 transition-opacity duration-500 hover:decoration-ink ${done ? "" : "pointer-events-none opacity-30"}`}
           >
             {shorten(EXAMPLE.hash, 6, 6)} ↗
           </a>

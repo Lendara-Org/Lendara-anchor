@@ -149,7 +149,7 @@ export function LanguageSwitch({ lang, hrefFor }: { lang: Lang; hrefFor: (l: Lan
           href={hrefFor(l)}
           hrefLang={l}
           aria-current={l === lang ? "true" : undefined}
-          className={`rounded px-2 py-1.5 font-mono uppercase ${l === lang ? "bg-ink text-paper" : "text-gray hover:text-ink"}`}
+          className={`hit-target rounded px-2 py-1.5 font-mono uppercase ${l === lang ? "bg-ink text-paper" : "text-gray hover:text-ink"}`}
         >
           {l}
         </Link>

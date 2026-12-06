@@ -65,7 +65,7 @@ export function Card({ title, children, className = "" }: { title?: string; chil
 }
 
 export const inputClass =
-  "min-h-12 w-full rounded-control border border-border-control bg-surface px-3 py-2.5 font-sans text-lg outline-none focus:border-ink aria-invalid:border-error disabled:bg-action-disabled disabled:text-action-disabled-text read-only:bg-paper";
+  "min-h-12 w-full rounded-control border border-border-control bg-surface px-3 py-2.5 font-sans text-lg outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus:border-ink aria-invalid:border-error disabled:bg-action-disabled disabled:text-action-disabled-text read-only:bg-paper";
 
 /** Label above, control, then the hint or the error below. */
 export function Field({

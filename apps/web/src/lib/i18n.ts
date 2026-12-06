@@ -1,7 +1,8 @@
+import { NUMBER_LOCALE } from "./format";
 import type { SandboxScenario } from "./widget-api";
 
 const en = {
-  locale: "en-US",
+  locale: NUMBER_LOCALE.en as string,
   title: "Buy USDC",
   window: "Widget · Lendara Ramp",
   sandbox: "Test environment: no real money moves.",
@@ -108,7 +109,7 @@ const en = {
 export type Messages = typeof en;
 
 const es: Messages = {
-  locale: "es-419",
+  locale: NUMBER_LOCALE.es,
   title: "Comprar USDC",
   window: "Widget · Lendara Ramp",
   sandbox: "Entorno de pruebas: no se mueve dinero real.",
