@@ -8,7 +8,7 @@ import (
 	"github.com/BurntSushi/toml"
 	"github.com/stellar/go-stellar-sdk/network"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/config"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/config"
 )
 
 const sepVersion = "2.7.0"

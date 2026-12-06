@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/project"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/sep10"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/project"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sep10"
 )
 
 // rateRule limits an operation to limit requests per window for each key.

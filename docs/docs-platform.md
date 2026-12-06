@@ -96,7 +96,7 @@ lendara-docs/
 └── design-tokens.css         Copia literal del de Shield, como en apps/web
 ```
 
-- **Por qué no dentro de `lendara-monorepo` o `lendara-shield`:** las docs de los dos productos quedarían en el repo de
+- **Por qué no dentro de `Lendara-anchor` o `lendara-shield`:** las docs de los dos productos quedarían en el repo de
   uno solo, y el otro equipo tendría que hacer PRs a un repo ajeno para corregir su documentación.
 - **Cómo no se desactualiza:** cada producto mantiene su `openapi.yaml` (fuente de verdad); un workflow del repo de
   docs lo copia cuando cambia. El texto de las guías se actualiza con un PR en `lendara-docs`, enlazado desde el PR del

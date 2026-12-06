@@ -15,9 +15,9 @@ import (
 	"github.com/stellar/go-stellar-sdk/support/render/problem"
 	"github.com/stellar/go-stellar-sdk/txnbuild"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/config"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/handlers"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/sep10"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/config"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/handlers"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sep10"
 )
 
 // noAccounts reports every account as missing from the network.

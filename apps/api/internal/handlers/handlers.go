@@ -2,11 +2,11 @@
 package handlers
 
 import (
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/project"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/sep10"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/transaction"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/widgetauth"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/project"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sep10"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/transaction"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/widgetauth"
 )
 
 // Handlers implements api.StrictServerInterface.

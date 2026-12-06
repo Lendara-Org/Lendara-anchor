@@ -3,7 +3,7 @@ export const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost
 // The issuer's home_domain: this web app serves the API's stellar.toml.
 export const HOME_DOMAIN = "lendara-monorepo-fixh.vercel.app";
 export const DEMO_URL = "https://lendara-monorepo.vercel.app";
-export const REPO_URL = "https://github.com/Lendara-Org/Lendara-monorepo";
+export const REPO_URL = "https://github.com/Lendara-Org/Lendara-anchor";
 // Other Lendara products, for the "All products" menu.
 export const SHIELD_URL = "https://lendara-shield.duckdns.org";
 // TODO: the Lendara home has no public URL yet; the menu hides its link while this is null.

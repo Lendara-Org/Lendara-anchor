@@ -1,6 +1,6 @@
 # Lendara Sandbox
 
-[![CI](https://github.com/Lendara-Org/Lendara-monorepo/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Lendara-Org/Lendara-monorepo/actions/workflows/ci.yml)
+[![CI](https://github.com/Lendara-Org/Lendara-anchor/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Lendara-Org/Lendara-anchor/actions/workflows/ci.yml)
 [![@lendara/ramp](https://img.shields.io/npm/v/@lendara/ramp?label=%40lendara%2Framp)](https://www.npmjs.com/package/@lendara/ramp)
 [![@lendara/widget](https://img.shields.io/npm/v/@lendara/widget?label=%40lendara%2Fwidget)](https://www.npmjs.com/package/@lendara/widget)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
