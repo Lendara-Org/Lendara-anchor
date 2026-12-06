@@ -1,6 +1,6 @@
 # @lendara/ramp
 
-Server-side client for the [Lendara](https://lendara-monorepo-fixh.vercel.app) sandbox: an embeddable fiat → USDC on-ramp on Stellar **testnet**. Fiat rails are simulated; no real money moves.
+Server-side client for the [Lendara](https://lendara-anchor.vercel.app) sandbox: an embeddable fiat → USDC on-ramp on Stellar **testnet**. Fiat rails are simulated; no real money moves.
 
 ```sh
 npm install @lendara/ramp

@@ -1,6 +1,6 @@
 # @lendara/widget
 
-Opens the [Lendara](https://lendara-monorepo-fixh.vercel.app) sandbox on-ramp in a modal (or popup) and reports the deposit status. Stellar **testnet** only; fiat rails are simulated.
+Opens the [Lendara](https://lendara-anchor.vercel.app) sandbox on-ramp in a modal (or popup) and reports the deposit status. Stellar **testnet** only; fiat rails are simulated.
 
 ```sh
 npm install @lendara/widget
