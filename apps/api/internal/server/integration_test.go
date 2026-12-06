@@ -8,7 +8,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/handlers"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/handlers"
 )
 
 // TestHealthWithPostgres runs against a real database when TEST_DATABASE_URL is set.

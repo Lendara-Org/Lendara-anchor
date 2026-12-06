@@ -12,7 +12,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/db"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/db"
 )
 
 var (

@@ -14,7 +14,7 @@ import (
 	"github.com/stellar/go-stellar-sdk/support/render/problem"
 	"github.com/stellar/go-stellar-sdk/txnbuild"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/config"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/config"
 )
 
 // fakeAccounts serves accounts by ID; missing ones return a Horizon 404.

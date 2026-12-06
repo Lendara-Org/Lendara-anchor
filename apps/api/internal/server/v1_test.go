@@ -9,7 +9,7 @@ import (
 
 	"github.com/stellar/go-stellar-sdk/keypair"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
 )
 
 // newProject creates a project through the API and returns its API key.

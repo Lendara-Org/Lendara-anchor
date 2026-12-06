@@ -16,11 +16,11 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stellar/go-stellar-sdk/keypair"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/handlers"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/project"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/transaction"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/widgetauth"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/handlers"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/project"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/transaction"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/widgetauth"
 )
 
 const testWebBaseURL = "https://web.lendara.test"

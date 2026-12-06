@@ -1,6 +1,6 @@
 # Lendara Sandbox
 
-[![CI](https://github.com/Lendara-Org/Lendara-monorepo/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Lendara-Org/Lendara-monorepo/actions/workflows/ci.yml)
+[![CI](https://github.com/Lendara-Org/Lendara-anchor/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Lendara-Org/Lendara-anchor/actions/workflows/ci.yml)
 [![@lendara/ramp](https://img.shields.io/npm/v/@lendara/ramp?label=%40lendara%2Framp)](https://www.npmjs.com/package/@lendara/ramp)
 [![@lendara/widget](https://img.shields.io/npm/v/@lendara/widget?label=%40lendara%2Fwidget)](https://www.npmjs.com/package/@lendara/widget)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -46,12 +46,12 @@ cards.
 
 | What | URL |
 |---|---|
-| Landing (es / en) | https://lendara-monorepo-fixh.vercel.app |
-| Docs (es / en) | https://lendara-monorepo-fixh.vercel.app/docs |
-| Developer dashboard | https://lendara-monorepo-fixh.vercel.app/dashboard |
-| Demo app that integrates Lendara | https://lendara-monorepo.vercel.app |
+| Landing (es / en) | https://lendara-anchor.vercel.app |
+| Docs (es / en) | https://lendara-anchor.vercel.app/docs |
+| Developer dashboard | https://lendara-anchor.vercel.app/dashboard |
+| Demo app that integrates Lendara | https://lendara-anchor-demo.vercel.app |
 | API | https://lendaraweb-production.up.railway.app |
-| `stellar.toml` (SEP-1) | https://lendara-monorepo-fixh.vercel.app/.well-known/stellar.toml (home domain; also served by the API) |
+| `stellar.toml` (SEP-1) | https://lendara-anchor.vercel.app/.well-known/stellar.toml (home domain; also served by the API) |
 | npm | [`@lendara/ramp`](https://www.npmjs.com/package/@lendara/ramp) · [`@lendara/widget`](https://www.npmjs.com/package/@lendara/widget) |
 
 The API runs on Railway's free plan, which sleeps when idle: the first request after a while can take a few seconds.
@@ -62,7 +62,7 @@ The API runs on Railway's free plan, which sleeps when idle: the first request a
 
 ### A. As a user (no setup)
 
-1. Open the **[demo app](https://lendara-monorepo.vercel.app)** and click **Create a test wallet**. The demo creates a
+1. Open the **[demo app](https://lendara-anchor-demo.vercel.app)** and click **Create a test wallet**. The demo creates a
    testnet account with Friendbot and adds the USDC trustline.
 2. Pick a currency and an amount, then **Add funds**. The Lendara widget opens over the page.
 3. Fill in any name and email, and pay with the test card **`4242 4242 4242 4242`** (any future date, any CVC).
@@ -73,7 +73,7 @@ Try the other [test cards](#sandbox-scenarios) to see a KYC rejection, an expire
 
 ### B. As a developer
 
-1. Open the **[dashboard](https://lendara-monorepo-fixh.vercel.app/dashboard)**, create a project and copy the API key
+1. Open the **[dashboard](https://lendara-anchor.vercel.app/dashboard)**, create a project and copy the API key
    (`lnd_test_…`). It's shown only once.
 2. Create a session from your terminal (replace the account with a testnet account that trusts Lendara's USDC, e.g. one
    created in the demo):
@@ -88,15 +88,15 @@ Try the other [test cards](#sandbox-scenarios) to see a KYC rejection, an expire
 3. Open the returned `url` in the browser and pay with a test card.
 4. Back in the dashboard, the transaction shows up with its status and Stellar hash.
 
-The [quickstart](https://lendara-monorepo-fixh.vercel.app/docs/en/quickstart) shows the same flow with the SDK and the
+The [quickstart](https://lendara-anchor.vercel.app/docs/en/quickstart) shows the same flow with the SDK and the
 widget.
 
 ### C. As a Stellar wallet
 
 Any SEP-24 wallet can use Lendara with no extra code. With the
 [SDF Demo Wallet](https://demo-wallet.stellar.org) on testnet, add the asset `USDC` with the home domain
-`lendara-monorepo-fixh.vercel.app`, add the trustline and start a **SEP-24 deposit**. See
-[For wallets](https://lendara-monorepo-fixh.vercel.app/docs/en/wallets).
+`lendara-anchor.vercel.app`, add the trustline and start a **SEP-24 deposit**. See
+[For wallets](https://lendara-anchor.vercel.app/docs/en/wallets).
 
 ---
 
@@ -547,7 +547,7 @@ Stellar Expert.
 To run the anchor tests yourself:
 
 ```bash
-npx @stellar/anchor-tests@0.6.22 -h https://lendara-monorepo-fixh.vercel.app -a USDC -s 1 10 24
+npx @stellar/anchor-tests@0.6.22 -h https://lendara-anchor.vercel.app -a USDC -s 1 10 24
 ```
 
 The four SEP-24 tests for `pending_` and `completed` transactions need a `--sep-config` file with a funded testnet

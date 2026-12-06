@@ -16,15 +16,15 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stellar/go-stellar-sdk/clients/horizonclient"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/config"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/handlers"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/payment"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/project"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/sep1"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/sep10"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/server"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/transaction"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/widgetauth"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/config"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/handlers"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/payment"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/project"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sep1"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sep10"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/server"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/transaction"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/widgetauth"
 )
 
 const shutdownTimeout = 10 * time.Second

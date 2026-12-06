@@ -3,7 +3,7 @@ package handlers
 import (
 	"context"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
 )
 
 // GetStellarToml serves the SEP-1 stellar.toml.

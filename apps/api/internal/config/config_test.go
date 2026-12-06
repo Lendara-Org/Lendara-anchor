@@ -96,7 +96,7 @@ func TestLoadRejectsInvalidHomeDomains(t *testing.T) {
 		}
 	}
 	vars := validEnv(t)
-	vars["STELLAR_HOME_DOMAIN"] = "lendara-monorepo-fixh.vercel.app,localhost:8080"
+	vars["STELLAR_HOME_DOMAIN"] = "lendara-anchor.vercel.app,localhost:8080"
 	if _, err := Load(env(vars)); err != nil {
 		t.Errorf("valid domains: Load() error = %v", err)
 	}

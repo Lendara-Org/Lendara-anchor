@@ -17,8 +17,8 @@ import (
 	"github.com/stellar/go-stellar-sdk/support/render/problem"
 	"github.com/stellar/go-stellar-sdk/txnbuild"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/db"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/transaction"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/db"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/transaction"
 )
 
 type fakeHorizon struct {

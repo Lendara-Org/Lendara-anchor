@@ -6,7 +6,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Lendara-Org/Lendara-monorepo.git",
+    "url": "git+https://github.com/Lendara-Org/Lendara-anchor.git",
     "directory": "packages/widget"
   },
   "keywords": [
