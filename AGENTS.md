@@ -349,6 +349,12 @@ make dev-demo        # http://localhost:3001 (necesita LENDARA_API_KEY de un pro
   viejo) y verifica en el log que corran las migraciones esperadas. Config en la UI (Config as Code está deprecado):
   Root `/apps/api`, Dockerfile `/apps/api/Dockerfile`, Pre-deploy `/app/goose up`, Healthcheck `/health`. Plan gratis:
   la API y Postgres duermen; el primer request es lento.
+- **Railway: Postgres apagado.** Síntomas: la URL de la API responde `404 "Application not found"`
+  (`x-railway-fallback: true`) y el log del deploy de la API falla en `goose up` con
+  `lookup postgres.railway.internal ... no such host`. La red privada no despierta a un Postgres apagado, y sin
+  migraciones el deploy de la API nunca queda activo. Arreglo: **Postgres → Data** y encenderlo; después
+  **"Deploy latest commit"** en la API. Si el deploy de Postgres falla con "Free plan deployments must be serverless",
+  activa *Enable Serverless* en Postgres → Settings y haz Redeploy de Postgres. Pasó el 2026-12-06.
 - **Vercel:** cada proyecto (web y demo) debe tener *Production Branch* = `develop` (Settings → Environments →
   Production). Si no, `develop` solo genera previews. Las URLs largas `…-anoukrimolas-projects.vercel.app` son previews
   protegidos con login.
