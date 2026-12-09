@@ -1,4 +1,4 @@
-# Lendara Sandbox
+# Lendara Anchor
 
 [![CI](https://github.com/Lendara-Org/Lendara-anchor/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Lendara-Org/Lendara-anchor/actions/workflows/ci.yml)
 [![@lendara/ramp](https://img.shields.io/npm/v/@lendara/ramp?label=%40lendara%2Framp)](https://www.npmjs.com/package/@lendara/ramp)
@@ -9,11 +9,9 @@
 Think "Stripe Checkout for Stellar": a project gets an API key, embeds a widget in a few lines, and its users pay in
 their local currency and receive USDC in their Stellar wallet.
 
-This repository is the **sandbox**: a real Stellar anchor running on **testnet** with **simulated fiat rails**. No real
-money moves and no license is needed, so anyone can integrate it and test every path, including failures, with test
-cards.
-
-> Stellar Chile hackathon submission · October 2026
+This repository is the **Lendara Anchor sandbox**: a real Stellar anchor running on **testnet** with **simulated fiat
+rails**. No real money moves and no license is needed, so anyone can integrate it and test every path, including
+failures, with test cards.
 
 ---
 
@@ -22,7 +20,7 @@ cards.
 - [Live links](#live-links)
 - [Try it in 5 minutes](#try-it-in-5-minutes)
 - [The problem](#the-problem)
-- [What Lendara does](#what-lendara-does)
+- [What Lendara Anchor does](#what-lendara-anchor-does)
 - [Architecture](#architecture)
 - [How a deposit works](#how-a-deposit-works)
 - [Sandbox scenarios](#sandbox-scenarios)
@@ -49,7 +47,7 @@ cards.
 | Landing (es / en) | https://lendara-anchor.vercel.app |
 | Docs (es / en) | https://lendara-anchor.vercel.app/docs |
 | Developer dashboard | https://lendara-anchor.vercel.app/dashboard |
-| Demo app that integrates Lendara | https://lendara-anchor-demo.vercel.app |
+| Demo app that integrates Lendara Anchor | https://lendara-anchor-demo.vercel.app |
 | API | https://lendaraweb-production.up.railway.app |
 | `stellar.toml` (SEP-1) | https://lendara-anchor.vercel.app/.well-known/stellar.toml (home domain; also served by the API) |
 | npm | [`@lendara/ramp`](https://www.npmjs.com/package/@lendara/ramp) · [`@lendara/widget`](https://www.npmjs.com/package/@lendara/widget) |
@@ -64,7 +62,7 @@ The API runs on Railway's free plan, which sleeps when idle: the first request a
 
 1. Open the **[demo app](https://lendara-anchor-demo.vercel.app)** and click **Create a test wallet**. The demo creates a
    testnet account with Friendbot and adds the USDC trustline.
-2. Pick a currency and an amount, then **Add funds**. The Lendara widget opens over the page.
+2. Pick a currency and an amount, then **Add funds**. The Lendara Anchor widget opens over the page.
 3. Fill in any name and email, and pay with the test card **`4242 4242 4242 4242`** (any future date, any CVC).
 4. Watch the status change live. In a few seconds the USDC arrives: the demo shows the received amount, the updated
    balance and a link to the transaction on [Stellar Expert](https://stellar.expert/explorer/testnet).
@@ -75,8 +73,8 @@ Try the other [test cards](#sandbox-scenarios) to see a KYC rejection, an expire
 
 1. Open the **[dashboard](https://lendara-anchor.vercel.app/dashboard)**, create a project and copy the API key
    (`lnd_test_…`). It's shown only once.
-2. Create a session from your terminal (replace the account with a testnet account that trusts Lendara's USDC, e.g. one
-   created in the demo):
+2. Create a session from your terminal (replace the account with a testnet account that trusts Lendara Anchor's test
+   USDC, e.g. one created in the demo):
 
    ```bash
    curl -X POST https://lendaraweb-production.up.railway.app/v1/sessions \
@@ -93,7 +91,7 @@ widget.
 
 ### C. As a Stellar wallet
 
-Any SEP-24 wallet can use Lendara with no extra code. With the
+Any SEP-24 wallet can use Lendara Anchor with no extra code. With the
 [SDF Demo Wallet](https://demo-wallet.stellar.org) on testnet, add the asset `USDC` with the home domain
 `lendara-anchor.vercel.app`, add the trustline and start a **SEP-24 deposit**. See
 [For wallets](https://lendara-anchor.vercel.app/docs/en/wallets).
@@ -110,13 +108,13 @@ Getting local money into Stellar is hard for small projects in Latin America:
   transaction statuses by hand.
 - There is no easy way to **test** the unhappy paths (rejected KYC, payments that never arrive) before going live.
 
-## What Lendara does
+## What Lendara Anchor does
 
-Lendara speaks to two kinds of clients with **one transaction model and one status machine**:
+Lendara Anchor speaks to two kinds of clients with **one transaction model and one status machine**:
 
 | You are… | You use | Auth |
 |---|---|---|
-| An app or dApp (not a wallet) | The Lendara API: `@lendara/ramp` on your server and `@lendara/widget` in the browser | Project API key |
+| An app or dApp (not a wallet) | The Lendara Anchor API: `@lendara/ramp` on your server and `@lendara/widget` in the browser | Project API key |
 | A Stellar wallet | Standard anchor endpoints: SEP-1, SEP-10 and SEP-24 | SEP-10 (JWT) |
 
 On top of that, the sandbox adds what a developer needs to integrate with confidence:
@@ -138,7 +136,7 @@ flowchart LR
     end
     wallet["Stellar wallet<br/>(SEP-10 / SEP-24)"]
 
-    subgraph Lendara
+    subgraph Anchor["Lendara Anchor"]
         web["apps/web (Next.js)<br/>landing · docs · dashboard · /widget"]
         api["apps/api (Go)<br/>SEP-1/10/24 · /v1 · /widget-api<br/>fiat simulator · payment worker"]
         db[("PostgreSQL")]
@@ -171,8 +169,8 @@ sequenceDiagram
     autonumber
     participant App as Integrator server
     participant B as Browser (widget loader)
-    participant W as Lendara widget (/widget)
-    participant API as Lendara API
+    participant W as Lendara Anchor widget (/widget)
+    participant API as Lendara Anchor API
     participant S as Stellar testnet
 
     App->>API: POST /v1/sessions {account, fiat_currency, amount}
@@ -260,7 +258,7 @@ Lendara.open({
 });
 ```
 
-### Lendara API (`/v1`)
+### Lendara Anchor API (`/v1`)
 
 Send `Authorization: Bearer lnd_test_…`.
 
@@ -272,7 +270,7 @@ Send `Authorization: Bearer lnd_test_…`.
 | `GET /v1/transactions` | The project's transactions, newest first. `limit` (1–100) and `cursor` pagination. |
 | `GET /v1/transactions/{id}` | One transaction (SEP-24 schema). Other projects' transactions return 404. |
 
-Errors are JSON `{ "error": "…" }` with `400`, `401` or `404`.
+Errors are JSON `{ "error": "…" }` with `400`, `401`, `404` or `429` (rate limit, with `Retry-After`).
 
 ### Wallets: SEP-1, SEP-10, SEP-24
 
@@ -299,6 +297,9 @@ The full contract, including the internal `/widget-api` used by the widget, is i
   Card inputs use `autocomplete="off"` so browsers don't offer real cards.
 - **The loader checks `postMessage` origin and source**: it only accepts messages from the widget's origin and window.
 - The widget page sends `Referrer-Policy: no-referrer` and `Cache-Control: no-store`.
+- **Rate limiting** on the endpoints that create resources: `POST /v1/projects` 10 per hour per IP, `POST /v1/sessions`
+  60 per minute per project, and SEP-24 interactive deposits 30 per minute per SEP-10 account. Over the limit the API
+  returns `429` with `Retry-After`.
 - **Testnet only.** Secrets live in environment variables; `gitleaks` runs in CI with a rule for Stellar secret seeds.
 - `govulncheck` scans Go dependencies in CI.
 
@@ -310,7 +311,7 @@ The full contract, including the internal `/widget-api` used by the widget, is i
 |---|---|---|
 | Network | Stellar testnet | Stellar mainnet |
 | Fiat | Simulated; the test card decides the outcome | Local payment rails (bank transfers, cards) |
-| USDC | Lendara's **own test asset** called `USDC` | **Circle's USDC**, delivered from Lendara's inventory |
+| USDC | Lendara Anchor's **own test asset** called `USDC` | **Circle's USDC**, delivered from Lendara Anchor's inventory |
 | Rates and fee | Fixed and fictitious | Market rates plus a fee |
 | KYC | Simulated by a test card | Real KYC provider |
 | Licenses | Not needed | Required in each country |
@@ -320,7 +321,7 @@ named `USDC` (issuer `GBVIQ7QVTTJ4NLFTYYFPEKWYJWAMKDAOFYSR52ZGWJFSGTSVOO5H47B5`,
 `stellar.toml`) so liquidity never runs out during tests. It's not Circle's USDC and has no value. To receive it, an
 account needs a trustline to that exact issuer.
 
-In production Lendara would **not issue USDC**: only Circle does. Lendara would receive local currency and deliver
+In production Lendara Anchor would **not issue USDC**: only Circle does. It would receive local currency and deliver
 Circle USDC from its own inventory, bought through Circle or exchanges, earning a fee.
 
 ---
@@ -335,6 +336,7 @@ Circle USDC from its own inventory, bought through Circle or exchanges, earning 
 │   │   ├── cmd/setup-testnet/#   creates and funds testnet accounts, issues test USDC (idempotent)
 │   │   ├── internal/
 │   │   │   ├── api/          #   generated from openapi.yaml (oapi-codegen, strict server)
+│   │   │   ├── config/       #   environment configuration, validated at startup
 │   │   │   ├── db/           #   generated from SQL (sqlc) + queries/*.sql
 │   │   │   ├── handlers/     #   endpoint implementations
 │   │   │   ├── payment/      #   worker that sends USDC on Stellar
@@ -347,7 +349,7 @@ Circle USDC from its own inventory, bought through Circle or exchanges, earning 
 │   │   ├── migrations/       #   goose SQL migrations
 │   │   └── Dockerfile
 │   ├── web/                  # Next.js: landing (/es, /en), /docs, /dashboard, /widget/[id]
-│   └── demo/                 # Next.js: example app that integrates Lendara
+│   └── demo/                 # Next.js: example app that integrates Lendara Anchor
 ├── packages/
 │   ├── sdk/                  # @lendara/ramp: server-side client, types generated from openapi.yaml
 │   └── widget/               # @lendara/widget: loader that opens the widget (modal or popup)
@@ -556,6 +558,19 @@ account and two of its deposits (one pending, one completed); without it they ar
 ---
 
 ## Roadmap
+
+**Next: Soroban settlement and smart wallets** (proposed for a Stellar Instaward sprint, not built yet). Today
+settlement is a classic Stellar payment signed by a single backend key, and the repo has no Soroban contracts. The
+sprint adds:
+
+- A **Soroban settlement contract**, built from scratch in `contracts/`: per-order USDC locking, segregated
+  attestation roles for the fiat payment, protection against double settlement and reused payment confirmations,
+  permissionless recovery on expiry, limits, multisig administration and a 48-hour timelock. Unit and property-based
+  tests, deployed on testnet.
+- **SEP-45** authentication (keeping SEP-10) and settlement to both classic (`G…`) and contract (`C…`) accounts,
+  including passkey smart wallets, with the payment worker, SDK, widget and docs updated.
+
+**Later:**
 
 - Withdrawals (USDC → local currency, SEP-24).
 - Webhooks for integrators (`transaction.updated`, HMAC-signed).
