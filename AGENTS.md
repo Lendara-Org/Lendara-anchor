@@ -32,8 +32,22 @@ Un integrador puede:
 
 ### Fuera de alcance
 
-Dinero real, mainnet, licencias y cumplimiento regulatorio real, KYC real, proveedores de pago reales, contratos de
-Soroban (salvo decisión explícita).
+Dinero real, mainnet, licencias y cumplimiento regulatorio real, KYC real, proveedores de pago reales.
+
+### Soroban: dentro del alcance (decidido 2026-12-09)
+
+Hasta ahora el repo **no tiene contratos de Soroban**: la liquidación es un pago clásico de Stellar que el worker firma
+con una sola clave (la de distribución). Desde el 2026-12-09 Soroban entra en el alcance para el sprint propuesto al
+Instaward de Stellar (inicio sugerido: 11 de enero de 2027), que agrega:
+
+1. **Contrato de liquidación en Soroban** (nuevo, se construye desde cero en `contracts/`): bloqueo de USDC por orden,
+   atestaciones del pago fiat con roles separados, prevención de doble liquidación y de reutilización de confirmaciones,
+   recuperación sin permisos al expirar, límites, administración multifirma y timelock de 48 h. Con tests unitarios y
+   de propiedades, y desplegado en testnet.
+2. **SEP-45** en la API (manteniendo SEP-10) e integración del worker con el contrato, para liquidar a cuentas clásicas
+   (`G…`) y de contrato (`C…`). Actualización del SDK, el widget y las docs.
+
+Todo sigue siendo testnet y fiat simulado.
 
 ### Sandbox vs. producción (importante para el copy y las docs)
 
@@ -161,6 +175,7 @@ lendara/
   - SEP-1: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md
   - SEP-10: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md
   - SEP-24: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md
+  - SEP-45 (planificado, ver sección 1): https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0045.md
 
 ---
 
@@ -376,6 +391,8 @@ dashboard; docs bilingües; landing bilingüe; README.
   testnet y dos depósitos suyos.
 - Video de 2–3 minutos para la entrega.
 - Extras, en orden: webhooks para integradores (HMAC) → retiros SEP-24 → SEP-12 (KYC simulado) → SEP-38 → SEP-31.
+- **Sprint propuesto al Instaward (2026-12-09, sujeto a aprobación):** contrato de liquidación en Soroban + SEP-45 +
+  liquidación a cuentas `G…` y `C…`. Ver "Soroban: dentro del alcance" en la sección 1. Todavía no hay código.
 
 **Historia principal que no se recorta:** un dev crea un proyecto → integra el widget → el usuario paga con una tarjeta
 de prueba → llegan los USDC a su wallet.
