@@ -1,398 +1,399 @@
-# AGENTS.md — Lendara Sandbox
+# AGENTS.md — Lendara Anchor (sandbox)
 
-> Contexto y reglas del proyecto para el equipo y sus asistentes de IA (Claude Code, Cursor, Codex, Copilot…).
-> Léelo completo antes de cualquier tarea.
+> Project context and rules for the team and their AI assistants (Claude Code, Cursor, Codex, Copilot…). Read it in
+> full before any task.
 >
-> - **Idioma:** con el equipo, en **español**. Código, nombres, comentarios, commits, títulos y descripciones de PR,
->   en **inglés**.
-> - **Notas personales:** cada persona puede tener su propio `CLAUDE.local.md` (está en `.gitignore`). Lo que vale para
->   todo el equipo va aquí.
-> - Si cambias una decisión, una convención o descubres una trampa nueva, **actualiza este archivo en el mismo PR**.
+> - **Language:** this file, code, names, comments, commits, PR titles and descriptions are in **English**. Talk to the
+>   team in **Spanish**.
+> - **Personal notes:** anyone can keep a `CLAUDE.local.md` at the root (it is in `.gitignore`). What applies to the
+>   whole team goes here.
+> - If you change a decision or a convention, or find a new pitfall, **update this file in the same PR**.
 
 ---
 
-## 1. Qué es Lendara
+## 1. What Lendara Anchor is
 
-Lendara es una **rampa de moneda local → USDC embebible sobre Stellar**, para **Costa Rica (CRC), Argentina (ARS) y
-Chile (CLP)**. Posicionamiento: **"el Stripe Checkout de Stellar"**. (Brasil/BRL se quitó el 2026-10-11.)
+Lendara Anchor is an **embeddable local currency → USDC on-ramp on Stellar** for **Costa Rica (CRC), Argentina (ARS)
+and Chile (CLP)**. Positioning: **"the Stripe Checkout of Stellar"**.
 
-Este repo es el **sandbox**: un anchor de Lendara en **Stellar testnet** con **rieles fiat simulados**. No se mueve dinero
-real y no requiere licencias.
+This repo is the **sandbox**: a Lendara Anchor instance on **Stellar testnet** with **simulated fiat rails**. No real
+money moves and no licenses are needed.
 
-Un integrador puede:
-1. Entrar al dashboard y crear un proyecto con su API key de prueba.
-2. Embeber el widget en su app en pocas líneas.
-3. Simular un pago en CRC, ARS o CLP y ver llegar USDC de testnet a la wallet del usuario.
-4. Forzar escenarios con **tarjetas de prueba** (aprobado, KYC rechazado, pago no recibido, demorado), como en Stripe.
+An integrator can:
+1. Open the dashboard and create a project with its test API key.
+2. Embed the widget in their app in a few lines.
+3. Simulate a payment in CRC, ARS or CLP and see testnet USDC arrive in the user's wallet.
+4. Force scenarios with **test cards** (approved, KYC rejected, payment not received, delayed), like Stripe.
 
-**Equipo:** Anouk Rímola (Costa Rica), Elisa Araya y Karen Giannetto (Argentina).
+**Team:** Anouk Rímola (Costa Rica), Elisa Araya and Karen Giannetto (Argentina).
 
-**Contexto:** hackathon de Stellar en Chile (cierre 12 de octubre de 2026), luego Meridian 2026 y grants de Stellar
-(Instawards, SCF).
+### Out of scope
 
-### Fuera de alcance
+Real money, mainnet, licenses and real regulatory compliance, real KYC, real payment providers.
 
-Dinero real, mainnet, licencias y cumplimiento regulatorio real, KYC real, proveedores de pago reales.
+### Soroban: in scope (decided 2026-12-09)
 
-### Soroban: dentro del alcance (decidido 2026-12-09)
+The repo **has no Soroban contracts yet**: settlement is a classic Stellar payment that the worker signs with a single
+key (the distribution account). Soroban is in scope for the sprint proposed to the Stellar Instaward (suggested start:
+January 11, 2027), which adds:
 
-Hasta ahora el repo **no tiene contratos de Soroban**: la liquidación es un pago clásico de Stellar que el worker firma
-con una sola clave (la de distribución). Desde el 2026-12-09 Soroban entra en el alcance para el sprint propuesto al
-Instaward de Stellar (inicio sugerido: 11 de enero de 2027), que agrega:
+1. **Soroban settlement contract** (new, built from scratch in `contracts/`): per-order USDC locking, fiat payment
+   attestations with segregated roles, prevention of double settlement and of reused confirmations, permissionless
+   recovery on expiry, limits, multisig administration and a 48 h timelock. With unit and property-based tests, deployed
+   on testnet.
+2. **SEP-45** in the API (keeping SEP-10) and worker integration with the contract, to settle to classic (`G…`) and
+   contract (`C…`) accounts. SDK, widget and docs updates.
 
-1. **Contrato de liquidación en Soroban** (nuevo, se construye desde cero en `contracts/`): bloqueo de USDC por orden,
-   atestaciones del pago fiat con roles separados, prevención de doble liquidación y de reutilización de confirmaciones,
-   recuperación sin permisos al expirar, límites, administración multifirma y timelock de 48 h. Con tests unitarios y
-   de propiedades, y desplegado en testnet.
-2. **SEP-45** en la API (manteniendo SEP-10) e integración del worker con el contrato, para liquidar a cuentas clásicas
-   (`G…`) y de contrato (`C…`). Actualización del SDK, el widget y las docs.
+Everything stays on testnet with simulated fiat.
 
-Todo sigue siendo testnet y fiat simulado.
+### Sandbox vs. production (matters for copy and docs)
 
-### Sandbox vs. producción (importante para el copy y las docs)
-
-- El sandbox **emite su propio activo de prueba llamado `USDC`** (issuer
-  `GBVIQ7QVTTJ4NLFTYYFPEKWYJWAMKDAOFYSR52ZGWJFSGTSVOO5H47B5`, `status = "test"` en `stellar.toml`). No es el USDC de
-  Circle y no tiene valor. Una cuenta necesita trustline a **ese emisor exacto** (hay muchos "USDC" en testnet).
-- En producción Lendara **no emitiría USDC** (solo Circle lo hace): recibiría moneda local y entregaría USDC de Circle
-  desde su inventario, cobrando comisión.
-- Nunca afirmar en copy público algo que no sea verificable: nada de "construido sobre Stellar Anchor Platform" (es
-  falso, el anchor es propio en Go), nada de "el primer anchor con colones", nada de métricas, clientes ni partners
-  inventados, no nombrar competidores.
+- The sandbox **issues its own test asset called `USDC`** (issuer
+  `GBVIQ7QVTTJ4NLFTYYFPEKWYJWAMKDAOFYSR52ZGWJFSGTSVOO5H47B5`, `status = "test"` in `stellar.toml`). It is not Circle's
+  USDC and has no value. An account needs a trustline to **that exact issuer** (there are many "USDC" on testnet).
+- In production Lendara Anchor **would not issue USDC** (only Circle does): it would receive local currency and deliver
+  Circle's USDC from its inventory, charging a fee.
+- Never claim anything unverifiable in public copy: no "built on Stellar Anchor Platform" (false, the anchor is our own
+  Go code), no "the first colón anchor", no invented metrics, customers or partners, no naming competitors.
 
 ---
 
-## 2. Dos públicos, dos caras de la API
+## 2. Two audiences, two faces of the API
 
-| Público | Qué consume | Autenticación |
+| Audience | What it uses | Authentication |
 |---|---|---|
-| **Wallets de Stellar** | Endpoints SEP: `stellar.toml` (SEP-1), SEP-10, SEP-24 | SEP-10 (JWT) |
-| **Apps y dApps que no son wallets** | API `/v1` + `@lendara/ramp` (servidor) + `@lendara/widget` (navegador) | API key del proyecto |
+| **Stellar wallets** | SEP endpoints: `stellar.toml` (SEP-1), SEP-10, SEP-24 | SEP-10 (JWT) |
+| **Apps and dApps that are not wallets** | `/v1` API + `@lendara/ramp` (server) + `@lendara/widget` (browser) | Project API key |
 
-**Ambas caras comparten el mismo modelo de transacción y la misma máquina de estados. No dupliques lógica.**
+**Both faces share the same transaction model and the same state machine. Do not duplicate logic.**
 
 ---
 
-## 3. Arquitectura del monorepo
+## 3. Monorepo architecture
 
 ```
 lendara/
 ├── apps/
-│   ├── api/       # Go: SEP-1/10/24, /v1, /widget-api, simulador fiat, worker de pagos Stellar
-│   ├── web/       # Next.js: landing (/es, /en), /docs, /dashboard y /widget/[id]
-│   └── demo/      # Next.js: app de ejemplo que integra Lendara
+│   ├── api/       # Go: SEP-1/10/24, /v1, /widget-api, fiat simulator, Stellar payment worker
+│   ├── web/       # Next.js: landing (/es, /en), /docs, /dashboard and /widget/[id]
+│   └── demo/      # Next.js: sample app that integrates Lendara Anchor
 ├── packages/
-│   ├── sdk/       # npm @lendara/ramp: cliente de servidor para /v1 (tipos desde openapi.yaml)
-│   └── widget/    # npm @lendara/widget: loader que abre /widget en modal (iframe) o popup
-├── openapi.yaml   # Contrato de la API: FUENTE DE VERDAD
+│   ├── sdk/       # npm @lendara/ramp: server client for /v1 (types from openapi.yaml)
+│   └── widget/    # npm @lendara/widget: loader that opens /widget in a modal (iframe) or popup
+├── openapi.yaml   # API contract: SOURCE OF TRUTH
 ├── docker-compose.yml, Makefile, .env.example, README.md
 ```
 
-- **Landing, docs, dashboard y widget son una sola app Next.js** (`apps/web`) con distintas rutas.
-- **El widget no es una app aparte**: es `/widget/[id]` en `apps/web`. `packages/widget` solo lo abre y reenvía eventos.
-- **`apps/api` (Go) no está en el workspace de pnpm.** El workspace incluye `apps/web`, `apps/demo` y `packages/*`. El
-  `Makefile` raíz orquesta todo.
-- **`openapi.yaml` se escribe antes de implementar.** De él se generan los tipos y el servidor de Go (`oapi-codegen`,
-  strict server) y los tipos de TS (`openapi-typescript`). Tras cambiarlo: `make codegen` (el CI falla si el código
-  generado no está al día).
+- **Landing, docs, dashboard and widget are one Next.js app** (`apps/web`) with different routes.
+- **The widget is not a separate app**: it is `/widget/[id]` in `apps/web`. `packages/widget` only opens it and
+  forwards events.
+- **`apps/api` (Go) is not in the pnpm workspace.** The workspace holds `apps/web`, `apps/demo` and `packages/*`. The
+  root `Makefile` orchestrates everything.
+- **`openapi.yaml` is written before implementing.** It generates the Go types and server (`oapi-codegen`, strict
+  server) and the TS types (`openapi-typescript`). After changing it: `make codegen` (CI fails if generated code is
+  stale).
 
-### URLs en vivo
+### Live URLs
 
-| Qué | URL |
+| What | URL |
 |---|---|
 | Web (landing, docs, dashboard, widget) | https://lendara-anchor.vercel.app |
 | Demo | https://lendara-anchor-demo.vercel.app |
-| API | https://lendaraweb-production.up.railway.app (el servicio de Railway se llama "lendara/web" pero es la API) |
-| npm | `@lendara/ramp`, `@lendara/widget` (el scope `@lendara` tiene también `@lendara/sdk`, de otro producto: **no tocarlo**) |
+| API | https://lendaraweb-production.up.railway.app (the Railway service is called "lendara/web" but it is the API) |
+| npm | `@lendara/ramp`, `@lendara/widget` (the `@lendara` scope also holds `@lendara/sdk`, from another product: **do not touch it**) |
 
 ---
 
 ## 4. Stack
 
 ### Backend (`apps/api`)
-- **Go 1.27** con `net/http` y código generado por `oapi-codegen` (strict server). Middleware propio: logging, CORS,
+- **Go 1.27** with `net/http` and code generated by `oapi-codegen` (strict server). Own middleware: logging, CORS,
   recover, auth.
-- **PostgreSQL 17** con `pgx` + **`sqlc`** (SQL tipado, sin ORM). Migraciones con **`goose`**.
-- **Stellar:** `github.com/stellar/go-stellar-sdk` v0.7.x (`github.com/stellar/go` está archivado). Para SEP-10 usar los
-  helpers del SDK; **no implementar criptografía a mano**.
-- JWT con `github.com/golang-jwt/jwt/v5`. Logging con `log/slog`. Config por variables de entorno, falla rápido si falta
-  algo obligatorio.
-- Herramientas Go fijadas en `apps/api/tools.mod` (goose, golangci-lint, govulncheck, oapi-codegen, sqlc), se corren con
-  `go tool -modfile=tools.mod …`. Nada que instalar globalmente.
+- **PostgreSQL 17** with `pgx` + **`sqlc`** (typed SQL, no ORM). Migrations with **`goose`**.
+- **Stellar:** `github.com/stellar/go-stellar-sdk` v0.7.x (`github.com/stellar/go` is archived). Use the SDK helpers for
+  SEP-10; **never hand-roll cryptography**.
+- JWT with `github.com/golang-jwt/jwt/v5`. Logging with `log/slog`. Config from environment variables; fail fast if
+  something required is missing.
+- Go tools pinned in `apps/api/tools.mod` (goose, golangci-lint, govulncheck, oapi-codegen, sqlc), run with
+  `go tool -modfile=tools.mod …`. Nothing to install globally.
 - Horizon testnet: `https://horizon-testnet.stellar.org`. Passphrase: `Test SDF Network ; September 2015`.
 
 ### Frontend (`apps/web`, `apps/demo`)
-- **Next.js 16** (App Router), **React 19**, **TypeScript estricto**, **Tailwind CSS 4**.
-- ⚠️ Next 16 cambia APIs respecto a versiones anteriores: lee `apps/web/AGENTS.md` y la guía en
-  `node_modules/next/dist/docs/` antes de escribir código de Next.
-- ESLint 9 (los plugins de Next no soportan ESLint 10).
-- Docs con páginas propias en TSX (sin Fumadocs; decisión del 2026-10-11 para no sumar dependencias).
+- **Next.js 16** (App Router), **React 19**, **strict TypeScript**, **Tailwind CSS 4**.
+- ⚠️ Next 16 changes APIs from earlier versions: read `apps/web/AGENTS.md` and the guide in
+  `node_modules/next/dist/docs/` before writing Next code.
+- ESLint 9 (the Next plugins do not support ESLint 10).
+- Docs are hand-written TSX pages (no Fumadocs, to avoid adding dependencies).
 
-### Paquetes (`packages/*`)
-- TypeScript sin dependencias de runtime, compilados con `tsc` a `dist/` (ignorado por git).
-- En el monorepo `exports` apunta a `src/*.ts`; `publishConfig.exports` apunta a `dist`. **Publicar siempre con pnpm**:
-  `pnpm --filter @lendara/ramp publish --no-git-checks` (subir la versión antes; npm no acepta repetirla).
-- Tests con `node --test` (sin dependencias de test).
+### Packages (`packages/*`)
+- TypeScript with no runtime dependencies, compiled with `tsc` to `dist/` (git-ignored).
+- Inside the monorepo `exports` points to `src/*.ts`; `publishConfig.exports` points to `dist`. **Always publish with
+  pnpm**: `pnpm --filter @lendara/ramp publish --no-git-checks` (bump the version first; npm rejects a repeated one).
+- Tests with `node --test` (no test dependencies).
 
 ---
 
-## 5. Reglas para trabajar (personas y asistentes de IA)
+## 5. Working rules (people and AI assistants)
 
-### 5.1 Git y PRs
-- **Ramas:** `<tipo>/<scope>-<descripcion-corta>` (ej. `feat/api-sep10`, `docs/web-docs`).
-- **Flujo:** features → **`develop`** (squash). `develop` → `main` solo para releases (merge commit). La rama por
-  defecto en GitHub es `develop`.
-- **Conventional Commits** con scope **obligatorio**: tipos `feat`, `fix`, `chore`, `docs`, `test`, `refactor`, `ci`;
-  scopes `api`, `web`, `sdk`, `widget`, `demo`, `repo`. El hook de commit (commitlint) y el CI (título del PR) lo validan.
-  Ejemplo: `feat(api): add SEP-24 deposit interactive endpoint`.
-- **Un PR por funcionalidad**, con **commits separados por capa** (api, web, demo, repo…). Un PR puede pasar de 400
-  líneas si es una sola funcionalidad coherente; no mezcles temas no relacionados.
-- Título y descripción del PR **en inglés**. La descripción dice qué hace, por qué y cómo se probó.
-- **Asistentes de IA:** no hagas `commit`, `push`, `merge`, `rebase` ni crees PRs salvo que la persona lo pida
-  explícitamente. Por defecto, deja los cambios en el árbol de trabajo y entrega los comandos de commit sugeridos.
+### 5.1 Git and PRs
+- **Branches:** `<type>/<scope>-<short-description>` (e.g. `feat/api-sep10`, `docs/web-docs`).
+- **Flow:** features → **`develop`** (squash). `develop` → `main` only for releases (merge commit). The default branch
+  on GitHub is `develop`.
+- **Conventional Commits** with a **required** scope: types `feat`, `fix`, `chore`, `docs`, `test`, `refactor`, `ci`;
+  scopes `api`, `web`, `sdk`, `widget`, `demo`, `repo`. The commit hook (commitlint) and CI (PR title) enforce it.
+  Example: `feat(api): add SEP-24 deposit interactive endpoint`.
+- **One PR per feature**, with **commits split by layer** (api, web, demo, repo…). A PR may exceed 400 lines if it is a
+  single coherent feature; do not mix unrelated topics.
+- PR title and description **in English**. The description says what it does, why, and how it was tested.
+- **AI assistants:** do not `commit`, `push`, `merge`, `rebase` or open PRs unless the person explicitly asks. By
+  default, leave the changes in the working tree and provide the suggested commit commands.
 
-### 5.2 Antes de empezar una tarea
-1. Resume en pocas líneas qué vas a hacer y qué archivos vas a tocar.
-2. **Pregunta antes de agregar una dependencia** (librería, servicio, herramienta) o tomar una decisión de producto
-   abierta.
-3. Si algo del plan parece incorrecto o hay una forma claramente mejor, dilo con argumentos antes de desviarte.
+### 5.2 Before starting a task
+1. Summarize in a few lines what you will do and which files you will touch.
+2. **Ask before adding a dependency** (library, service, tool) or making an open product decision.
+3. If something in the plan looks wrong or there is a clearly better way, say so with reasons before deviating.
 
-### 5.3 Antes de dar algo por terminado
-- Corre formateo, lint, typecheck, tests y build de lo que tocaste, y **reporta el resultado real**. No digas que algo
-  funciona si no lo verificaste.
-- Si tocaste UI, pruébala en el navegador (escritorio y móvil, ~390 px, sin scroll horizontal).
-- Si tocaste `openapi.yaml` o SQL: `make codegen`.
-- Si cambiaste algo que este archivo describe, actualízalo.
+### 5.3 Before calling something done
+- Run formatting, lint, typecheck, tests and build for what you touched, and **report the real result**. Do not say
+  something works if you did not verify it.
+- If you touched UI, test it in the browser (desktop and mobile, ~390 px, no horizontal scroll).
+- If you touched `openapi.yaml` or SQL: `make codegen`.
+- If you changed something this file describes, update it.
 
-### 5.4 Seguridad
-- **Nunca** escribas claves secretas de Stellar (`S…`), API keys reales ni contraseñas en archivos versionados. Todo
-  secreto va en variables de entorno; mantén `.env.example` con valores vacíos o falsos.
-- **Solo testnet.** Nunca uses mainnet ni su passphrase.
-- `gitleaks` corre en el CI con una regla para semillas Stellar `S…`.
+### 5.4 Security
+- **Never** write Stellar secret keys (`S…`), real API keys or passwords in versioned files. Every secret goes in
+  environment variables; keep `.env.example` with empty or fake values.
+- **Testnet only.** Never use mainnet or its passphrase.
+- `gitleaks` runs in CI with a rule for Stellar `S…` seeds.
 
 ### 5.5 SEPs
-- No inventes comportamiento: consulta la especificación y cita la sección.
+- Do not invent behavior: check the spec and cite the section.
   - SEP-1: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md
   - SEP-10: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0010.md
   - SEP-24: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md
-  - SEP-45 (planificado, ver sección 1): https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0045.md
+  - SEP-45 (planned, see section 1): https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0045.md
 
 ---
 
-## 6. Diseño funcional y decisiones del backend
+## 6. Functional design and backend decisions
 
-### Máquina de estados (compartida por SEP-24 y `/v1`)
+### State machine (shared by SEP-24 and `/v1`)
 
 ```
 incomplete → pending_user_transfer_start → pending_anchor → pending_stellar → completed
                           ↘ expired               ↘ pending_trust
-cualquier estado → error (con `message`)
+any state → error (with `message`)
 ```
 
-- Vive en `apps/api/internal/transaction`. **Las transiciones solo se hacen con `transaction.Store.Transition`**, que
-  valida y registra en `transaction_events`. Una transición inválida es un error, nunca un no-op silencioso.
-- `transaction.Store.Confirm` guarda la cotización y pasa a `pending_user_transfer_start` en la misma transacción de BD.
+- Lives in `apps/api/internal/transaction`. **Transitions only go through `transaction.Store.Transition`**, which
+  validates them and records them in `transaction_events`. An invalid transition is an error, never a silent no-op.
+- `transaction.Store.Confirm` stores the quote and moves to `pending_user_transfer_start` in the same DB transaction.
 
-### Escenarios del sandbox (por tarjeta de prueba)
+### Sandbox scenarios (by test card)
 
-| Tarjeta | `SandboxScenario` | Resultado |
+| Card | `SandboxScenario` | Result |
 |---|---|---|
 | `4242 4242 4242 4242` | `approved` | `completed` |
 | `4000 0000 0000 0002` | `kyc_rejected` | `error` |
 | `4000 0000 0000 9995` | `payment_not_received` | `expired` |
-| `4000 0000 0000 0077` | `delayed` | 30 s en `pending_anchor`, luego `completed` |
+| `4000 0000 0000 0077` | `delayed` | 30 s in `pending_anchor`, then `completed` |
 
-- El widget traduce la tarjeta a escenario **en el navegador** (`apps/web/src/lib/card.ts`: Luhn, solo Visa, solo
-  tarjetas de prueba). **El número de tarjeta nunca se envía**: `POST /widget-api/transaction/simulate-payment` recibe
-  `{"scenario": …}`. Se guarda en `transactions.scenario`.
-- Paquete `sandbox` (`apps/api/internal/sandbox`): tasas ficticias por 1 USDC **CRC 510, ARS 1000, CLP 950**, comisión
-  fija **0.50 USDC**, límites **1–10.000 USDC** después de la comisión. Cálculo con `big.Rat`, redondeo hacia abajo a 7
-  decimales. Montos fiat: string decimal con ≤ 2 decimales. (La demo copia las tasas en `apps/demo/src/lib/rates.ts`
-  solo para mostrar una estimación: si cambian, actualizar ambos.)
+- The widget maps the card to a scenario **in the browser** (`apps/web/src/lib/card.ts`: Luhn, Visa only, test cards
+  only). **The card number is never sent**: `POST /widget-api/transaction/simulate-payment` receives
+  `{"scenario": …}`. It is stored in `transactions.scenario`.
+- `sandbox` package (`apps/api/internal/sandbox`): fake rates per 1 USDC **CRC 510, ARS 1000, CLP 950**, flat fee
+  **0.50 USDC**, limits **1–10,000 USDC** after the fee. Computed with `big.Rat`, rounded down to 7 decimals. Fiat
+  amounts: decimal string with ≤ 2 decimals. (The demo copies the rates in `apps/demo/src/lib/rates.ts` only to show an
+  estimate: if they change, update both.)
 
-### Worker de pagos (`internal/payment`)
-- Goroutine dentro del proceso de la API, cada 2 s. Toma `pending_anchor`/`pending_trust`/`pending_stellar` con
-  `next_attempt_at` vencido.
-- Sin trustline → `pending_trust` (revisa cada 15 s; a la hora → `error`). Guarda el hash en `pending_stellar` antes de
-  enviar, con un `next_attempt_at` propio (10 s) como red de seguridad. Fallo al leer la cuenta → reintenta.
-- Al enviar: si Horizon responde con *result codes* es un rechazo real → `error`. Un timeout (504) o un corte de red no
-  dice si el pago llegó: la transacción se queda en `pending_stellar` y la revisión por hash lo resuelve.
-- Si el proceso se cae (o el envío queda sin respuesta) entre guardar el hash y confirmar el envío, la transacción queda
-  `pending_stellar` y vuelve a aparecer en el siguiente ciclo. El worker nunca reenvía a ciegas: primero le pregunta a
-  Horizon por ese hash (`TransactionDetail`). Si ya se confirmó → `completed`. Si todavía no aparece y no pasaron 5
-  minutos (el *time bound* de la transacción original ya venció) → vuelve a esperar. Si pasaron 5 minutos sin
-  aparecer → arma y envía un pago nuevo (`pending_stellar → pending_stellar`, único self-loop de la máquina de
-  estados).
-- Los plazos (1 h en `pending_trust`, 5 min en `pending_stellar`) se miden desde `updated_at`, que solo cambia con el
-  estado: `Store.Reschedule` mueve `next_attempt_at` sin tocarlo.
-- El paso a `pending_stellar` usa `Store.TransitionFrom` con la fila que leyó el worker: si otro worker la cambió (otro
-  estado u otro hash) falla con `ErrStale` y no se envía nada. Así dos instancias nunca pagan dos veces.
+### Payment worker (`internal/payment`)
+- Goroutine inside the API process, every 2 s. Picks up `pending_anchor`/`pending_trust`/`pending_stellar` with an
+  expired `next_attempt_at`.
+- No trustline → `pending_trust` (checks every 15 s; after an hour → `error`). Stores the hash in `pending_stellar`
+  before submitting, with its own `next_attempt_at` (10 s) as a safety net. Failure reading the account → retry.
+- On submit: if Horizon returns *result codes* it is a real rejection → `error`. A timeout (504) or a network cut does
+  not tell whether the payment landed: the transaction stays in `pending_stellar` and the hash check resolves it.
+- If the process dies (or the submit gets no answer) between storing the hash and confirming the submit, the
+  transaction stays `pending_stellar` and shows up again on the next cycle. The worker never resubmits blindly: it
+  first asks Horizon for that hash (`TransactionDetail`). Already confirmed → `completed`. Not there yet and less than
+  5 minutes passed (the original transaction's *time bound* has expired) → wait again. 5 minutes passed without it
+  appearing → build and submit a new payment (`pending_stellar → pending_stellar`, the only self-loop in the state
+  machine).
+- Deadlines (1 h in `pending_trust`, 5 min in `pending_stellar`) are measured from `updated_at`, which only changes with
+  the status: `Store.Reschedule` moves `next_attempt_at` without touching it.
+- The move to `pending_stellar` uses `Store.TransitionFrom` with the row the worker read: if another worker changed it
+  (another status or hash) it fails with `ErrStale` and nothing is sent. So two instances never pay twice.
 
 ### SEP-1 / SEP-10 / SEP-24
-- `stellar.toml` se genera desde la config, con CORS `*`.
-- **Home domain:** el del emisor del USDC en testnet es `lendara-anchor.vercel.app`, porque Stellar limita el
-  `home_domain` de una cuenta a 32 caracteres y el dominio de Railway tiene 36. La web reescribe
-  `/.well-known/stellar.toml` al de la API (`apps/web/next.config.ts`). `STELLAR_HOME_DOMAIN` es una lista separada
-  por comas que SEP-10 acepta toda; la primera es la de por defecto y la que `setup-testnet` pone en el emisor. En
-  Railway: `lendara-anchor.vercel.app,lendaraweb-production.up.railway.app`.
-  ⚠️ El emisor es compartido: en el `.env` local usa `STELLAR_HOME_DOMAIN=lendara-anchor.vercel.app,localhost:8080`
-  para que `make setup-testnet` no le vuelva a poner `localhost:8080`.
-  Hasta el 2026-12-06 el home domain era `lendara-monorepo-fixh.vercel.app`; ese dominio y `lendara-monorepo.vercel.app`
-  ya no existen. Si el dominio de la web cambia: Vercel, `STELLAR_HOME_DOMAIN` y `WEB_BASE_URL` en Railway, `site.ts`,
-  y `make setup-testnet` para actualizar el `home_domain` del emisor en la red.
-- SEP-10: JWT HS256 con `SEP10_JWT_SECRET` (≥ 32 caracteres), TTL 24 h, `sub` = `G…`, `M…` o `G…:memo`. `client_domain`
-  no se soporta. Cuenta existente → umbral medio; inexistente → firma de la master key.
-- Auth SEP-24: middleware con lista de operationIDs (`internal/server/auth.go`); sin JWT válido → 403
-  `{"type":"authentication_required"}`. Los handlers leen la cuenta con `sep10.SubjectFrom(ctx)`.
-- SEP-24: solo depósitos. El `amount` del wallet (en USDC) no se guarda. `more_info_url` = `/widget/<id>` sin token.
-  Fechas en UTC.
-- La URL interactiva lleva un **token de un solo uso** (hash en BD, 15 min), no el JWT de SEP-10. El widget lo cambia por
-  una sesión JWT (`widgetauth`: issuer `<API>/widget-api`, audience `lendara-widget`, 30 min, `sub` = id de transacción).
-  Sin sesión válida → 401.
+- `stellar.toml` is generated from config, with CORS `*`.
+- **Home domain:** the testnet USDC issuer's is `lendara-anchor.vercel.app`, because Stellar caps an account's
+  `home_domain` at 32 characters and the Railway domain has 36. The web rewrites `/.well-known/stellar.toml` to the
+  API (`apps/web/next.config.ts`). `STELLAR_HOME_DOMAIN` is a comma-separated list that SEP-10 accepts in full; the
+  first entry is the default and the one `setup-testnet` sets on the issuer. On Railway:
+  `lendara-anchor.vercel.app,lendaraweb-production.up.railway.app`.
+  ⚠️ The issuer is shared: in the local `.env` use `STELLAR_HOME_DOMAIN=lendara-anchor.vercel.app,localhost:8080` so
+  `make setup-testnet` does not set `localhost:8080` on it again.
+  If the web domain changes, update Vercel, `STELLAR_HOME_DOMAIN` and `WEB_BASE_URL` on Railway, `site.ts`, and run
+  `make setup-testnet` to update the issuer's `home_domain` on the network.
+- SEP-10: HS256 JWT with `SEP10_JWT_SECRET` (≥ 32 characters), 24 h TTL, `sub` = `G…`, `M…` or `G…:memo`.
+  `client_domain` is not supported. Existing account → medium threshold; non-existent → master key signature.
+- SEP-24 auth: middleware with a list of operationIDs (`internal/server/auth.go`); no valid JWT → 403
+  `{"type":"authentication_required"}`. Handlers read the account with `sep10.SubjectFrom(ctx)`.
+- SEP-24: deposits only. The wallet's `amount` (in USDC) is not stored. `more_info_url` = `/widget/<id>` without a
+  token. Dates in UTC.
+- The interactive URL carries a **single-use token** (hashed in the DB, 15 min), not the SEP-10 JWT. The widget
+  exchanges it for a JWT session (`widgetauth`: issuer `<API>/widget-api`, audience `lendara-widget`, 30 min,
+  `sub` = transaction id). No valid session → 401.
 
-### API `/v1` para integradores
-- `POST /v1/projects` (sin auth) devuelve proyecto + API key **una sola vez**. Dashboard sin cuentas de usuario.
-- API keys `lnd_test_<128 bits base32>`; en BD solo el **SHA-256** (`api_keys.key_hash`) y un `key_prefix` visible.
-  Auth `Bearer` → 401 si falta o es inválida. Paquete `project` (`Store`, `project.WithID` / `project.IDFrom`).
-- `POST /v1/sessions` crea un depósito `incomplete` del proyecto; la URL del widget lleva `fiat_currency` y
-  `fiat_amount` para prellenar el monto.
-- `GET /v1/transactions` (cursor = id de la última transacción, `limit` 1–100) y `GET /v1/transactions/{id}` (otro
-  proyecto → 404). Reutilizan el schema `Sep24Transaction`.
-- Errores en JSON `{"error": "…"}`.
-- **Rate limiting** (`internal/server/ratelimit.go`, en memoria, ventana fija): `POST /v1/projects` 10/h por IP,
-  `POST /v1/sessions` 60/min por proyecto, `POST /sep24/transactions/deposit/interactive` 30/min por cuenta SEP-10.
-  Al pasarse → 429 con `Retry-After`. La IP es la **última** entrada de `X-Forwarded-For` (la que agrega el proxy de
-  Railway). Con varias instancias cada una contaría por su lado.
+### `/v1` API for integrators
+- `POST /v1/projects` (no auth) returns the project + API key **only once**. Dashboard without user accounts.
+- API keys `lnd_test_<128 bits base32>`; the DB only stores the **SHA-256** (`api_keys.key_hash`) and a visible
+  `key_prefix`. `Bearer` auth → 401 if missing or invalid. `project` package (`Store`, `project.WithID` /
+  `project.IDFrom`).
+- `POST /v1/sessions` creates an `incomplete` deposit for the project; the widget URL carries `fiat_currency` and
+  `fiat_amount` to prefill the amount.
+- `GET /v1/transactions` (cursor = id of the last transaction, `limit` 1–100) and `GET /v1/transactions/{id}` (another
+  project → 404). They reuse the `Sep24Transaction` schema.
+- JSON errors `{"error": "…"}`.
+- **Rate limiting** (`internal/server/ratelimit.go`, in memory, fixed window): `POST /v1/projects` 10/h per IP,
+  `POST /v1/sessions` 60/min per project, `POST /sep24/transactions/deposit/interactive` 30/min per SEP-10 account.
+  Over the limit → 429 with `Retry-After`. The IP is the **last** `X-Forwarded-For` entry (the one Railway's proxy
+  adds). With several instances each would count separately.
 
-### Código del backend
-- `handlers.New(handlers.Config{...})` recibe todas las dependencias; `server.New(logger, db, handlers, server.Auth{SEP10,
+### Backend code
+- `handlers.New(handlers.Config{...})` receives all dependencies; `server.New(logger, db, handlers, server.Auth{SEP10,
   Widget, APIKey})`.
-- `sqlc` genera `internal/db` desde `migrations/` + `internal/db/queries/*.sql` (uuid → `google/uuid`, timestamptz →
-  `time.Time`, numeric → `*string`). Estados como `text` + CHECK.
-- Errores con contexto (`fmt.Errorf("…: %w", err)`).
+- `sqlc` generates `internal/db` from `migrations/` + `internal/db/queries/*.sql` (uuid → `google/uuid`, timestamptz →
+  `time.Time`, numeric → `*string`). Statuses as `text` + CHECK.
+- Errors with context (`fmt.Errorf("…: %w", err)`).
 
 ---
 
-## 7. Frontend: marca y convenciones
+## 7. Frontend: brand and conventions
 
-- **Marca: el diseño de Lendara Shield es el definitivo para todo Lendara.** Fuente de verdad: el archivo "Lendara" en
-  Penpot (página "Shield · Escritorio", board "Componentes · Lendara", y los sets de tokens "DS · …"). Las pantallas
-  de Ramp viven en la página "Ramp · Escritorio", ordenadas como las de Shield: landing (copia vinculada del
-  componente "Web / Ramp / 1440"), dashboard, widget en tu app y docs; debajo, la demo y los estados del widget. Por producto
-  **solo cambian algunos colores**; el diseño no se toca. Shield es el más colorido (rosa con coral y damasco). Ramp
-  es **vino `#A61848`** con la misma receta suave de Shield en los escenarios (hero, tarjeta de entrada para apps,
-  cierre): base clara de durazno `#FFE9D9` a `#F0D3DC` y vino medio `#D28CA3`, con manchas translúcidas de vino (50 %),
-  damasco `#FFB36B` (50 %) y vino profundo `#7A1035` (`product-ramp-deep`, 35 %). **Nunca vino sólido como fondo**:
-  se vuelve duro. El vino (`product-ramp`, 7.4:1 sobre blanco) también va en texto y marcas
-  (nombre del producto, eyebrows, subrayado activo, barras, flechas, líneas); durazno `#FFE9D9` (`product-ramp-soft`)
-  y damasco solo rellenan, porque no alcanzan contraste como texto. Todo lo demás es igual a Shield:
-  pantallas blancas, mismos botones, campos con la etiqueta arriba, tarjetas con borde, avisos y lista de pasos.
-- En código, `apps/*/src/app/design-tokens.css` es **copia literal** del de Shield (`apps/web/src/app/design-tokens.css`
-  en `lendara-shield`) más el bloque del acento de Ramp; `globals.css` mapea los alias (`ink`, `paper`, `gray`,
-  `crimson`, `wine`, `surface`, `line`) igual que Shield, y `components/widget/ui.tsx` copia sus primitivos
-  (`components/ui/primitives.tsx`). Si Shield cambia, se actualiza acá. No uses colores sueltos.
-- Botones y links: un solo color de acción `#C21852`. Crimson `#E22366` solo en el isotipo. Estados con sus tokens
-  (`success`, `error`, `warning`, `info` + `-subtle`/`-accent`), nunca con el color de marca. Selección en tinta.
-- Tipografías (`src/lib/fonts.ts`, igual que Shield): **Sora 600** para títulos, **Inter** para texto y montos (con
-  `tabular-nums`), **Geist Mono** para direcciones, hashes, tarjetas, claves y código.
-- **Header de producto** en todo lo que es de un producto (landing, docs, dashboard, 404; decisión del 2026-12-04):
-  `components/brand/site-header.tsx` con "Lendara | Ramp", los links al centro y, a la derecha, "Todos los productos",
-  el badge de red, el idioma y el CTA. El header de Lendara (menú Productos, Recursos, Contacto) es solo para la home.
-  "Todos los productos" es la única puerta a los otros productos: debajo de `lg` pasa a la fila de links, nunca se
-  oculta. El badge dice **"Testnet"** en todos los productos (es la red); "sandbox" se usa en el texto para los rieles
-  simulados de Ramp. Footer único (`components/brand/site-footer.tsx`) en landing, docs, dashboard y 404.
-- Cada ruta tiene su propio layout raíz (`app/[lang]`, `app/docs/[lang]`, `app/dashboard`, `app/widget`, `app/(root)`)
-  para que `<html lang>` sea el idioma de la página; las URLs sin ruta caen en `app/global-not-found.tsx`.
-- El landing copia la estructura del de Shield (hero con escenario, dos formas de entrar, secciones
-  con borde, panel de cierre) con las clases de `globals.css`; el escenario solo vive en el landing.
-- Motion: un solo momento animado en la carga del hero; respetar `prefers-reduced-motion`.
-- **Nombre del producto:** como Shield, la app es básica y la marca de Ramp se nota solo en detalles mínimos (nombre
-  en el header, eyebrows, subrayado activo, barras y punto de "Procesando" en vino). El copy dice "Ramp" (o "Lendara
-  Ramp" la primera vez) donde el producto hace algo; "Lendara" queda para la empresa, el emisor del USDC de prueba y
-  el pie del widget ("Procesado por Lendara en Stellar testnet"). La demo es la app de un integrador: su header dice solo "Demo".
-- **Montos:** un solo formato en todos los productos, con `formatAmount` y `NUMBER_LOCALE` (`apps/web/src/lib/format.ts`;
-  la demo tiene una copia en `apps/demo/src/lib/format.ts`: si cambia, actualizar ambos). Español `25.000,50`
-  (locale `es-AR`; `es-ES` no agrupa los miles de 4 cifras), inglés `25,000.50`. Fiat con 2 decimales, USDC hasta 7.
-- **Accesibilidad:** los campos muestran un anillo de foco (`focus-visible:ring-2 ring-focus-ring`), nunca solo un
-  cambio de borde. Los controles chicos llevan `.hit-target` (área de toque de 44 px sin cambiar cómo se ven).
-- **Idiomas:** el widget, la demo, las docs y la landing son **es/en**. Copy en español con **tuteo**. El dashboard está
-  en inglés.
-- **Widget** (`/widget/[id]`): checkout tipo modal con 5 pasos (Monto → Tus datos → Pago → Revisar → Estado). Datos
-  personales y tarjeta solo en memoria del navegador; inputs de tarjeta con `autoComplete="off"`. Notifica al padre con
-  `postMessage({ transaction })` y `{ type: "lendara:close" }`. Parámetros: `token`, `lang`, `fiat_currency`,
+- **Brand: the Lendara Shield design is the final one for all of Lendara.** Source of truth: the "Lendara" file in
+  Penpot (page "Shield · Escritorio", board "Componentes · Lendara", and the "DS · …" token sets). Lendara Anchor
+  screens live on the "Ramp · Escritorio" page (Penpot names still say Ramp), ordered like Shield's: landing (linked
+  copy of the "Web / Ramp / 1440" component), dashboard, widget in your app and docs; below them, the demo and the
+  widget states. Per product **only some colors change**; the design stays the same.
+- Lendara Anchor's accent is **wine `#A61848`**, with Shield's soft recipe in the scenes (hero, app entry card, closing
+  panel): light peach base `#FFE9D9` to `#F0D3DC` and mid wine `#D28CA3`, with translucent blobs of wine (50 %), apricot
+  `#FFB36B` (50 %) and deep wine `#7A1035` (`product-ramp-deep`, 35 %). **Never solid wine as a background.** Wine
+  (`product-ramp`, 7.4:1 on white) is also used for text and marks (product name, eyebrows, active underline, bars,
+  arrows, lines); peach `#FFE9D9` (`product-ramp-soft`) and apricot only fill, because they lack contrast as text.
+  Everything else matches Shield: white screens, same buttons, fields with the label on top, bordered cards, notices and
+  step lists.
+- In code, `apps/*/src/app/design-tokens.css` is a **literal copy** of Shield's (`apps/web/src/app/design-tokens.css` in
+  `lendara-shield`) plus the Lendara Anchor accent block; `globals.css` maps the aliases (`ink`, `paper`, `gray`,
+  `crimson`, `wine`, `surface`, `line`) like Shield, and `components/widget/ui.tsx` copies its primitives
+  (`components/ui/primitives.tsx`). If Shield changes, update them here. No loose colors.
+- Buttons and links: a single action color `#C21852`. Crimson `#E22366` only in the logomark. States use their tokens
+  (`success`, `error`, `warning`, `info` + `-subtle`/`-accent`), never the brand color. Selection in ink.
+- Fonts (`src/lib/fonts.ts`, same as Shield): **Sora 600** for headings, **Inter** for text and amounts (with
+  `tabular-nums`), **Geist Mono** for addresses, hashes, cards, keys and code.
+- **Product header** on everything that belongs to a product (landing, docs, dashboard, 404):
+  `components/brand/site-header.tsx` with the product name (today "Lendara | Ramp" in code, see "Product name"), links
+  in the middle and, on the right, "All products", the network badge, language and CTA. The Lendara header (Products
+  menu, Resources, Contact) is only for the home page. "All products" is the only door to the other products: below `lg`
+  it moves into the link row, it is never hidden. The badge says **"Testnet"** in every product (it is the network);
+  "sandbox" is used in copy for Lendara Anchor's simulated rails. One footer (`components/brand/site-footer.tsx`) for
+  landing, docs, dashboard and 404.
+- Each route has its own root layout (`app/[lang]`, `app/docs/[lang]`, `app/dashboard`, `app/widget`, `app/(root)`) so
+  `<html lang>` matches the page language; unmatched URLs fall into `app/global-not-found.tsx`.
+- The landing copies Shield's structure (hero with scene, two ways in, bordered sections, closing panel) with the
+  `globals.css` classes; the scene only lives on the landing.
+- Motion: a single animated moment when the hero loads; respect `prefers-reduced-motion`.
+- **Product name: Lendara Anchor** (decided 2026-12-06, replaces "Lendara Ramp"). Like Shield, the app is plain and
+  the brand shows only in minimal details (name in the header, eyebrows, active underline, bars and the "Processing"
+  dot in wine). Copy says "Lendara Anchor" where the product does something; "Lendara" alone is only for the company
+  (e.g. the home page header and the "Lendara" Penpot file). The demo is an integrator's app: its header only says
+  "Demo".
+  ⚠️ The code still says "Ramp" (header "Lendara | Ramp", widget footer "Processed by Lendara on Stellar testnet",
+  landing copy, `product-ramp*` tokens, npm package `@lendara/ramp`). Renaming it in code and on npm is pending: new
+  copy uses "Lendara Anchor".
+- **Amounts:** one format across all products, with `formatAmount` and `NUMBER_LOCALE` (`apps/web/src/lib/format.ts`;
+  the demo has a copy in `apps/demo/src/lib/format.ts`: if it changes, update both). Spanish `25.000,50` (locale
+  `es-AR`; `es-ES` does not group 4-digit thousands), English `25,000.50`. Fiat with 2 decimals, USDC up to 7.
+- **Accessibility:** fields show a focus ring (`focus-visible:ring-2 ring-focus-ring`), never just a border change.
+  Small controls get `.hit-target` (44 px touch area without changing how they look).
+- **Languages:** widget, demo, docs and landing are **es/en**. Spanish copy uses **tuteo** (informal "tú"). The
+  dashboard is in English.
+- **Widget** (`/widget/[id]`): modal-style checkout with 5 steps (Amount → Your details → Payment → Review → Status).
+  Personal and card data only in browser memory; card inputs with `autoComplete="off"`. Notifies the parent with
+  `postMessage({ transaction })` and `{ type: "lendara:close" }`. Parameters: `token`, `lang`, `fiat_currency`,
   `fiat_amount`.
-- **Loader** (`@lendara/widget`): verifica `origin` **y** `source` de cada mensaje.
-- El dashboard guarda la API key en `localStorage` (`lendara:api-key`) y llama a `/v1` desde el navegador (es el
-  navegador del dueño de la key).
-- Las apps web importan los paquetes del workspace como fuente TS: `transpilePackages` en `next.config.ts` y
-  `allowImportingTsExtensions` en el `tsconfig`.
+- **Loader** (`@lendara/widget`): checks both `origin` **and** `source` of every message.
+- The dashboard stores the API key in `localStorage` (`lendara:api-key`) and calls `/v1` from the browser (the key
+  owner's browser).
+- Web apps import workspace packages as TS source: `transpilePackages` in `next.config.ts` and
+  `allowImportingTsExtensions` in `tsconfig`.
 
 ---
 
-## 8. Comandos y verificación
+## 8. Commands and verification
 
 ```bash
 cp .env.example .env && make install && make db-up && make migrate
-make setup-testnet   # crea cuentas de testnet y emite USDC de prueba (idempotente); pegar la salida en .env
+make setup-testnet   # creates testnet accounts and issues test USDC (idempotent); paste the output into .env
 make dev-api         # http://localhost:8080/health
-make dev-web         # http://localhost:3000 (puerto fijo)
-make dev-demo        # http://localhost:3001 (necesita LENDARA_API_KEY de un proyecto de la API local)
+make dev-web         # http://localhost:3000 (fixed port)
+make dev-demo        # http://localhost:3001 (needs LENDARA_API_KEY from a project on the local API)
 ```
 
-| Antes de entregar | Comando |
+| Before delivering | Command |
 |---|---|
-| Backend | `make lint-api`, `make test-api` (necesita Postgres arriba), `make build-api` |
+| Backend | `make lint-api`, `make test-api` (needs Postgres up), `make build-api` |
 | Frontend | `make lint-js`, `make typecheck`, `make test-js`, `make build-js` |
-| Contrato | `make lint-openapi`, `make codegen` |
-| Todo | `make lint typecheck test build` |
+| API contract | `make lint-openapi`, `make codegen` |
+| Everything | `make lint typecheck test build` |
 
 ---
 
-## 9. Trampas conocidas
+## 9. Known pitfalls
 
-- **pnpm 12** bloquea paquetes publicados hace menos de 1 día (`minimumReleaseAge`): usa la versión anterior. **No**
-  agregues excepciones en `pnpm-workspace.yaml`. Los builds de dependencias están bloqueados (`allowBuilds`).
-- `openapi-typescript` necesita **TypeScript 5** (no 7).
-- `make test-api` necesita Postgres (`make db-up`); si no, falla `TestHealthWithPostgres`. Los tests de integración dejan
-  transacciones en la BD local: si corres la API, el worker las mueve a `pending_trust`/`error` (es normal).
-- `make vuln-api` usa `apps/api/govulncheck.allow` (excepción revisada: GO-2026-4316, go-chi vía el SDK). Con un Go local
-  viejo puede fallar por vulnerabilidades de la stdlib; actualiza Go (el CI usa la última 1.27.x).
-- `next dev` reescribe `next-env.d.ts` (rutas `.next/dev/…`): no lo commitees, descarta ese cambio. `apps/*/AGENTS.md` lo
-  genera Next y sí se commitea.
-- El `Makefile` exporta las variables de `.env` (por eso `PORT=8080` no choca con el puerto 3000 de la web).
-- **Railway** a veces no despliega solo tras un merge: usa **"Deploy latest commit"** (no "Redeploy", que repite el commit
-  viejo) y verifica en el log que corran las migraciones esperadas. Config en la UI (Config as Code está deprecado):
-  Root `/apps/api`, Dockerfile `/apps/api/Dockerfile`, Pre-deploy `/app/goose up`, Healthcheck `/health`. Plan gratis:
-  la API y Postgres duermen; el primer request es lento.
-- **Railway: Postgres apagado.** Síntomas: la URL de la API responde `404 "Application not found"`
-  (`x-railway-fallback: true`) y el log del deploy de la API falla en `goose up` con
-  `lookup postgres.railway.internal ... no such host`. La red privada no despierta a un Postgres apagado, y sin
-  migraciones el deploy de la API nunca queda activo. Arreglo: **Postgres → Data** y encenderlo; después
-  **"Deploy latest commit"** en la API. Si el deploy de Postgres falla con "Free plan deployments must be serverless",
-  activa *Enable Serverless* en Postgres → Settings y haz Redeploy de Postgres. Pasó el 2026-12-06.
-- **Vercel:** cada proyecto (web y demo) debe tener *Production Branch* = `develop` (Settings → Environments →
-  Production). Si no, `develop` solo genera previews. Las URLs largas `…-anoukrimolas-projects.vercel.app` son previews
-  protegidos con login.
-- `NEXT_PUBLIC_*` se fija al compilar: redeploy después de cambiarlo.
+- **pnpm 12** blocks packages published less than 1 day ago (`minimumReleaseAge`): use the previous version. **Do not**
+  add exceptions in `pnpm-workspace.yaml`. Dependency builds are blocked (`allowBuilds`).
+- `openapi-typescript` needs **TypeScript 5** (not 7).
+- `make test-api` needs Postgres (`make db-up`); otherwise `TestHealthWithPostgres` fails. Integration tests leave
+  transactions in the local DB: if you run the API, the worker moves them to `pending_trust`/`error` (expected).
+- `make vuln-api` uses `apps/api/govulncheck.allow` (reviewed exception: GO-2026-4316, go-chi via the SDK). With an old
+  local Go it may fail on stdlib vulnerabilities; update Go (CI uses the latest 1.27.x).
+- `next dev` rewrites `next-env.d.ts` (`.next/dev/…` paths): do not commit it, discard that change. `apps/*/AGENTS.md`
+  is generated by Next and is committed.
+- The `Makefile` exports the `.env` variables (that is why `PORT=8080` does not clash with the web's port 3000).
+- **Railway** sometimes does not deploy after a merge: use **"Deploy latest commit"** (not "Redeploy", which repeats the
+  old commit) and check in the log that the expected migrations ran. Config lives in the UI (Config as Code is
+  deprecated): Root `/apps/api`, Dockerfile `/apps/api/Dockerfile`, Pre-deploy `/app/goose up`, Healthcheck `/health`.
+  Free plan: the API and Postgres sleep; the first request is slow.
+- **Railway: Postgres switched off.** Symptoms: the API URL answers `404 "Application not found"`
+  (`x-railway-fallback: true`) and the API deploy log fails at `goose up` with
+  `lookup postgres.railway.internal ... no such host`. The private network does not wake a stopped Postgres, and
+  without migrations the API deploy never becomes active. Fix: **Postgres → Data** and turn it on; then **"Deploy
+  latest commit"** on the API. If the Postgres deploy fails with "Free plan deployments must be serverless", enable
+  *Enable Serverless* in Postgres → Settings and Redeploy Postgres.
+- **Vercel:** each project (web and demo) must have *Production Branch* = `develop` (Settings → Environments →
+  Production). Otherwise `develop` only produces previews. The long `…-anoukrimolas-projects.vercel.app` URLs are
+  login-protected previews.
+- `NEXT_PUBLIC_*` is fixed at build time: redeploy after changing it.
 
 ---
 
-## 10. Estado (actualizado 2026-10-12)
+## 10. Status (updated 2026-12-09)
 
-**Hecho y desplegado:** setup del monorepo y CI; SEP-1, SEP-10, SEP-24 (depósito); simulador fiat con escenarios por
-tarjeta; worker de pagos con `pending_trust`; widget tipo checkout (es/en); API `/v1` con proyectos y API keys;
-`@lendara/ramp` y `@lendara/widget` publicados en npm; demo bilingüe con wallet de prueba y guía de trustline;
-dashboard; docs bilingües; landing bilingüe; README.
+**Done and deployed:** monorepo setup and CI; SEP-1, SEP-10, SEP-24 (deposit); fiat simulator with card scenarios;
+payment worker with `pending_trust`; checkout-style widget (es/en); `/v1` API with projects and API keys;
+`@lendara/ramp` and `@lendara/widget` published on npm; bilingual demo with test wallet and trustline guide; dashboard;
+bilingual docs; bilingual landing; README.
 
-**Pendiente:**
-- ✅ Validado el 2026-10-12: anchor test suite de SDF (SEP-1 5/5, SEP-10 16/16, los 27 tests de depósito SEP-24; solo
-  fallan los de retiro) y depósito completo desde la Demo Wallet de SDF. Resultados y hashes en la tabla "Validation"
-  del README. Para repetir la suite con los tests `pending_`/`completed` hace falta un `--sep-config` con una cuenta de
-  testnet y dos depósitos suyos.
-- Video de 2–3 minutos para la entrega.
-- Extras, en orden: webhooks para integradores (HMAC) → retiros SEP-24 → SEP-12 (KYC simulado) → SEP-38 → SEP-31.
-- **Sprint propuesto al Instaward (2026-12-09, sujeto a aprobación):** contrato de liquidación en Soroban + SEP-45 +
-  liquidación a cuentas `G…` y `C…`. Ver "Soroban: dentro del alcance" en la sección 1. Todavía no hay código.
+**Validated (2026-10-12):** SDF anchor test suite (SEP-1 5/5, SEP-10 16/16, all 27 SEP-24 deposit tests; only the
+withdrawal tests fail) and a full deposit from the SDF Demo Wallet. Results and hashes in the README "Validation"
+table. Re-running the suite with the `pending_`/`completed` tests needs a `--sep-config` with a testnet account and two
+of its deposits.
 
-**Historia principal que no se recorta:** un dev crea un proyecto → integra el widget → el usuario paga con una tarjeta
-de prueba → llegan los USDC a su wallet.
+**Next:**
+- **Sprint proposed to the Instaward (2026-12-09, pending approval):** Soroban settlement contract + SEP-45 + settlement
+  to `G…` and `C…` accounts. See "Soroban: in scope" in section 1. No code yet.
+- Extras, in order: integrator webhooks (HMAC) → SEP-24 withdrawals → SEP-12 (simulated KYC) → SEP-38 → SEP-31.
+
+**Core story that is never cut:** a dev creates a project → integrates the widget → the user pays with a test card →
+USDC arrives in their wallet.
