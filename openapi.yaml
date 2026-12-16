@@ -23,6 +23,8 @@ tags:
     description: REST API for apps that are not Stellar wallets. Authenticated with a project API key.
   - name: Widget
     description: Internal endpoints used by the interactive flow at `/widget`.
+  - name: Waitlist
+    description: Contact form of the landing page.
 
 paths:
   /.well-known/stellar.toml:
@@ -483,6 +485,29 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "409":
           $ref: "#/components/responses/Conflict"
+
+  /waitlist:
+    post:
+      tags: [Waitlist]
+      operationId: joinWaitlist
+      summary: Join the Lendara waitlist
+      description: |
+        Stores a contact from the landing's waitlist form. Signing up again with the same email updates the entry
+        and answers the same way, so the response does not reveal who is already on the list.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WaitlistRequest"
+      responses:
+        "204":
+          description: The contact is on the waitlist.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
 
 security:
   - sep10Jwt: []
@@ -1006,3 +1031,29 @@ components:
           $ref: "#/components/schemas/Quote"
         payment_instructions:
           $ref: "#/components/schemas/PaymentInstructions"
+
+    WaitlistRequest:
+      type: object
+      required: [name, email, interest]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        company:
+          type: string
+          maxLength: 100
+          description: Company or project. Optional.
+        interest:
+          type: string
+          enum: [anchor, shield, tokenization, all]
+          description: The Lendara product the contact wants to hear about.
+        lang:
+          type: string
+          enum: [es, en]
+          default: en
+          description: Language to write back in.

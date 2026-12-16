@@ -215,6 +215,48 @@ func (e SessionCreateRequestMemoType) Valid() bool {
 	}
 }
 
+// Defines values for WaitlistRequestInterest.
+const (
+	All          WaitlistRequestInterest = "all"
+	Anchor       WaitlistRequestInterest = "anchor"
+	Shield       WaitlistRequestInterest = "shield"
+	Tokenization WaitlistRequestInterest = "tokenization"
+)
+
+// Valid indicates whether the value is a known member of the WaitlistRequestInterest enum.
+func (e WaitlistRequestInterest) Valid() bool {
+	switch e {
+	case All:
+		return true
+	case Anchor:
+		return true
+	case Shield:
+		return true
+	case Tokenization:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WaitlistRequestLang.
+const (
+	En WaitlistRequestLang = "en"
+	Es WaitlistRequestLang = "es"
+)
+
+// Valid indicates whether the value is a known member of the WaitlistRequestLang enum.
+func (e WaitlistRequestLang) Valid() bool {
+	switch e {
+	case En:
+		return true
+	case Es:
+		return true
+	default:
+		return false
+	}
+}
+
 // AuthenticationRequired defines model for AuthenticationRequired.
 type AuthenticationRequired struct {
 	Type AuthenticationRequiredType `json:"type"`
@@ -480,6 +522,26 @@ type TransactionList struct {
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
+// WaitlistRequest defines model for WaitlistRequest.
+type WaitlistRequest struct {
+	// Company Company or project. Optional.
+	Company *string             `json:"company,omitempty"`
+	Email   openapi_types.Email `json:"email"`
+
+	// Interest The Lendara product the contact wants to hear about.
+	Interest WaitlistRequestInterest `json:"interest"`
+
+	// Lang Language to write back in.
+	Lang *WaitlistRequestLang `json:"lang,omitempty"`
+	Name string               `json:"name"`
+}
+
+// WaitlistRequestInterest The Lendara product the contact wants to hear about.
+type WaitlistRequestInterest string
+
+// WaitlistRequestLang Language to write back in.
+type WaitlistRequestLang string
+
 // WidgetConfirmRequest defines model for WidgetConfirmRequest.
 type WidgetConfirmRequest struct {
 	// Amount Decimal string with up to 2 decimals.
@@ -619,6 +681,9 @@ type CreateProjectJSONRequestBody = ProjectCreateRequest
 
 // CreateSessionJSONRequestBody defines body for CreateSession for application/json ContentType.
 type CreateSessionJSONRequestBody = SessionCreateRequest
+
+// JoinWaitlistJSONRequestBody defines body for JoinWaitlist for application/json ContentType.
+type JoinWaitlistJSONRequestBody = WaitlistRequest
 
 // CreateWidgetSessionJSONRequestBody defines body for CreateWidgetSession for application/json ContentType.
 type CreateWidgetSessionJSONRequestBody = WidgetSessionCreateRequest
@@ -883,6 +948,9 @@ type ServerInterface interface {
 	// GetTransaction Get one of the project's transactions
 	// (GET /v1/transactions/{id})
 	GetTransaction(w http.ResponseWriter, r *http.Request, id string)
+	// JoinWaitlist Join the Lendara waitlist
+	// (POST /waitlist)
+	JoinWaitlist(w http.ResponseWriter, r *http.Request)
 	// GetWidgetQuote Preview how much USDC the user receives
 	// (GET /widget-api/quote)
 	GetWidgetQuote(w http.ResponseWriter, r *http.Request, params GetWidgetQuoteParams)
@@ -1340,6 +1408,20 @@ func (siw *ServerInterfaceWrapper) GetTransaction(w http.ResponseWriter, r *http
 	handler.ServeHTTP(w, r)
 }
 
+// JoinWaitlist operation middleware
+func (siw *ServerInterfaceWrapper) JoinWaitlist(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.JoinWaitlist(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetWidgetQuote operation middleware
 func (siw *ServerInterfaceWrapper) GetWidgetQuote(w http.ResponseWriter, r *http.Request) {
 
@@ -1579,6 +1661,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/widget-api/quote", wrapper.GetWidgetQuote)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/widget-api/transaction/confirm", wrapper.ConfirmWidgetTransaction)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/widget-api/transaction/simulate-payment", wrapper.SimulateWidgetPayment)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/waitlist", wrapper.JoinWaitlist)
 
 	return m
 }
@@ -2159,6 +2242,53 @@ func (response GetTransaction404JSONResponse) VisitGetTransactionResponse(w http
 	return err
 }
 
+type JoinWaitlistRequestObject struct {
+	Body *JoinWaitlistJSONRequestBody
+}
+
+type JoinWaitlistResponseObject interface {
+	VisitJoinWaitlistResponse(w http.ResponseWriter) error
+}
+
+type JoinWaitlist204Response struct {
+}
+
+func (response JoinWaitlist204Response) VisitJoinWaitlistResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type JoinWaitlist400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response JoinWaitlist400JSONResponse) VisitJoinWaitlistResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type JoinWaitlist429JSONResponse struct{ TooManyRequestsJSONResponse }
+
+func (response JoinWaitlist429JSONResponse) VisitJoinWaitlistResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.RetryAfter != nil {
+		w.Header().Set("Retry-After", fmt.Sprint(*response.Headers.RetryAfter))
+	}
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetWidgetQuoteRequestObject struct {
 	Params GetWidgetQuoteParams
 }
@@ -2460,6 +2590,9 @@ type StrictServerInterface interface {
 	// GetTransaction Get one of the project's transactions
 	// (GET /v1/transactions/{id})
 	GetTransaction(ctx context.Context, request GetTransactionRequestObject) (GetTransactionResponseObject, error)
+	// JoinWaitlist Join the Lendara waitlist
+	// (POST /waitlist)
+	JoinWaitlist(ctx context.Context, request JoinWaitlistRequestObject) (JoinWaitlistResponseObject, error)
 	// GetWidgetQuote Preview how much USDC the user receives
 	// (GET /widget-api/quote)
 	GetWidgetQuote(ctx context.Context, request GetWidgetQuoteRequestObject) (GetWidgetQuoteResponseObject, error)
@@ -2877,6 +3010,37 @@ func (sh *strictHandler) GetTransaction(w http.ResponseWriter, r *http.Request, 
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetTransactionResponseObject); ok {
 		if err := validResponse.VisitGetTransactionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// JoinWaitlist operation middleware
+func (sh *strictHandler) JoinWaitlist(w http.ResponseWriter, r *http.Request) {
+	var request JoinWaitlistRequestObject
+
+	var body JoinWaitlistJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.JoinWaitlist(ctx, request.(JoinWaitlistRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "JoinWaitlist")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(JoinWaitlistResponseObject); ok {
+		if err := validResponse.VisitJoinWaitlistResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
