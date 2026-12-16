@@ -82,8 +82,11 @@ export function NetworkBadge() {
   return <span className="hidden font-mono text-sm text-gray sm:inline">Testnet</span>;
 }
 
-/** "All products" menu. A <details> element so it works without client JS. */
-export function ProductsMenu({ lang }: { lang: Lang }) {
+/**
+ * "All products" menu. A <details> element so it works without client JS.
+ * `inline` opens the list in the flow (inside the mobile menu) instead of floating.
+ */
+export function ProductsMenu({ lang, inline = false }: { lang: Lang; inline?: boolean }) {
   const t = COPY[lang];
   const row = "flex items-center gap-3 rounded-xl p-2.5";
   const tile = "flex size-9 shrink-0 items-center justify-center rounded-control bg-paper text-action-primary";
@@ -97,7 +100,13 @@ export function ProductsMenu({ lang }: { lang: Lang }) {
           <path d="M4 5.5 7 8.5l3-3" />
         </svg>
       </summary>
-      <div className="absolute inset-x-5 z-20 mt-2 flex sm:inset-x-8 lg:right-0 lg:left-auto lg:w-[380px] flex-col gap-1 rounded-2xl border border-line bg-surface p-2 shadow-[0_24px_64px_rgb(32_52_77/0.1)]">
+      <div
+        className={
+          inline
+            ? "mt-2 flex flex-col gap-1 rounded-2xl border border-line bg-surface p-2"
+            : "absolute inset-x-5 z-20 mt-2 flex flex-col gap-1 rounded-2xl border border-line bg-surface p-2 shadow-[0_24px_64px_rgb(32_52_77/0.1)] sm:inset-x-8 lg:right-0 lg:left-auto lg:w-[380px]"
+        }
+      >
         <div className={`${row} bg-paper`}>
           <span className={`${tile} bg-surface`}>
             <Icon d={RAMP_ICON} />
