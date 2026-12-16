@@ -20,6 +20,7 @@ import (
 	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/handlers"
 	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/project"
 	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/transaction"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/waitlist"
 	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/widgetauth"
 )
 
@@ -42,6 +43,7 @@ type sep24Env struct {
 	projects *project.Store
 	widget   *widgetauth.Issuer
 	issuer   string
+	pool     *pgxpool.Pool
 }
 
 // newSEP24Env serves the API with a real store on TEST_DATABASE_URL.
@@ -62,10 +64,12 @@ func newSEP24Env(t *testing.T) sep24Env {
 		projects: project.NewStore(pool),
 		widget:   widgetauth.New("https://api.lendara.test", []byte(strings.Repeat("s", 32))),
 		issuer:   keypair.MustRandom().Address(),
+		pool:     pool,
 	}
 	env.h = New(discardLogger(), fakePinger{}, handlers.New(handlers.Config{
 		Transactions: env.store,
 		Projects:     env.projects,
+		Waitlist:     waitlist.NewStore(pool),
 		Widget:       env.widget,
 		WebBaseURL:   testWebBaseURL,
 		Issuer:       env.issuer,
