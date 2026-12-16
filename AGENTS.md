@@ -294,8 +294,9 @@ any state → error (with `message`)
 - **Product header** on everything that belongs to a product (landing, docs, dashboard, 404):
   `components/brand/site-header.tsx` with the product name (today "Lendara | Ramp" in code, see "Product name"), links
   in the middle and, on the right, "All products", the network badge, language and CTA. The Lendara header (Products
-  menu, Resources, Contact) is only for the home page. "All products" is the only door to the other products: below `lg`
-  it moves into the link row, it is never hidden. The badge says **"Testnet"** in every product (it is the network);
+  menu, Resources, Contact) is only for the home page. "All products" is the only door to the other products: it is never hidden.
+  Below `lg` (phones, tablets) the links, "All products", network, language and CTA move into a hamburger menu
+  (`components/brand/mobile-menu.tsx`, closes on Escape and on following a link). The badge says **"Testnet"** in every product (it is the network);
   "sandbox" is used in copy for Lendara Anchor's simulated rails. One footer (`components/brand/site-footer.tsx`) for
   landing, docs, dashboard and 404.
 - **Waitlist:** the header has no "Dashboard" link (the "Try the sandbox" CTA opens it); its "Waitlist" link opens
