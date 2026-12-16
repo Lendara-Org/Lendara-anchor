@@ -305,6 +305,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/waitlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Join the Lendara waitlist
+         * @description Stores a contact from the landing's waitlist form. Signing up again with the same email updates the entry
+         *     and answers the same way, so the response does not reveal who is already on the list.
+         */
+        post: operations["joinWaitlist"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -548,6 +569,24 @@ export interface components {
             transaction: components["schemas"]["Sep24Transaction"];
             quote?: components["schemas"]["Quote"];
             payment_instructions?: components["schemas"]["PaymentInstructions"];
+        };
+        WaitlistRequest: {
+            name: string;
+            /** Format: email */
+            email: string;
+            /** @description Company or project. Optional. */
+            company?: string;
+            /**
+             * @description The Lendara product the contact wants to hear about.
+             * @enum {string}
+             */
+            interest: "anchor" | "shield" | "tokenization" | "all";
+            /**
+             * @description Language to write back in.
+             * @default en
+             * @enum {string}
+             */
+            lang: "es" | "en";
         };
     };
     responses: {
@@ -1053,6 +1092,30 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
+        };
+    };
+    joinWaitlist: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WaitlistRequest"];
+            };
+        };
+        responses: {
+            /** @description The contact is on the waitlist. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
 }

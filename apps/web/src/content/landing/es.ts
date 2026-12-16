@@ -88,6 +88,35 @@ export const es: LandingCopy = {
     next: ["Retiros de USDC a moneda local.", "SEP-31 para pagos entre anchors.", "Webhooks para integradores."],
     note: "En el sandbox los pagos fiat están simulados y el USDC es un activo de prueba sin valor. Operar con dinero real requiere licencias y rieles bancarios que todavía no están conectados.",
   },
+  waitlist: {
+    meta: {
+      title: "Waitlist · Lendara",
+      description: "Déjanos tus datos y te escribimos cuando haya novedades de los productos de Lendara.",
+    },
+    eyebrow: "Waitlist",
+    title: "Entérate primero de lo que viene",
+    lead: "Déjanos tus datos y te escribimos cuando haya novedades de los productos de Lendara.",
+    fields: { name: "Nombre", email: "Email", company: "Empresa o proyecto (opcional)", interest: "¿Qué te interesa?" },
+    interests: {
+      anchor: "Lendara Ramp: de moneda local a USDC",
+      shield: "Lendara Shield: pagos privados",
+      tokenization: "Lendara Tokenization: abre tu negocio a inversores",
+      all: "Todos los productos",
+    },
+    submit: "Unirme a la waitlist",
+    privacy: "Solo usamos tus datos para escribirte sobre Lendara.",
+    done: {
+      title: "¡Listo, ya estás en la lista!",
+      body: "Te escribiremos cuando haya novedades.",
+      redirecting: "Te llevamos a la página principal…",
+    },
+    errors: {
+      name: "Escribe tu nombre.",
+      email: "Escribe un email válido.",
+      failed: "No pudimos guardar tus datos. Inténtalo de nuevo en unos segundos.",
+      limited: "Recibimos muchos registros desde tu red. Inténtalo de nuevo en un rato.",
+    },
+  },
   final: {
     eyebrow: "Para developers",
     title: "Pruébalo en cinco minutos",

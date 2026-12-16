@@ -6,6 +6,7 @@ import (
 	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/project"
 	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sep10"
 	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/transaction"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/waitlist"
 	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/widgetauth"
 )
 
@@ -15,6 +16,7 @@ type Handlers struct {
 	sep10        *sep10.Service
 	transactions *transaction.Store
 	projects     *project.Store
+	waitlist     *waitlist.Store
 	widget       *widgetauth.Issuer
 	webBaseURL   string
 	issuer       string
@@ -29,6 +31,7 @@ type Config struct {
 	SEP10        *sep10.Service
 	Transactions *transaction.Store
 	Projects     *project.Store
+	Waitlist     *waitlist.Store
 	Widget       *widgetauth.Issuer
 	// WebBaseURL hosts the interactive widget (/widget/<id>).
 	WebBaseURL string
@@ -43,6 +46,7 @@ func New(cfg Config) *Handlers {
 		sep10:        cfg.SEP10,
 		transactions: cfg.Transactions,
 		projects:     cfg.Projects,
+		waitlist:     cfg.Waitlist,
 		widget:       cfg.Widget,
 		webBaseURL:   cfg.WebBaseURL,
 		issuer:       cfg.Issuer,

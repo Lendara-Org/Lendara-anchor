@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Build context: apps/api
-FROM golang:1.27.2-alpine AS build
+FROM golang:1.27.5-alpine AS build
 WORKDIR /src
 
 COPY go.mod go.sum tools.mod tools.sum ./

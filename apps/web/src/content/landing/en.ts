@@ -88,6 +88,35 @@ export const en: LandingCopy = {
     next: ["USDC withdrawals to local currency.", "SEP-31 for anchor-to-anchor payments.", "Webhooks for integrators."],
     note: "In the sandbox, fiat payments are simulated and the USDC is a test asset with no value. Operating with real money requires licenses and banking rails that are not connected yet.",
   },
+  waitlist: {
+    meta: {
+      title: "Waitlist · Lendara",
+      description: "Leave your details and we will write to you when there is news about Lendara's products.",
+    },
+    eyebrow: "Waitlist",
+    title: "Be the first to know what is next",
+    lead: "Leave your details and we will write to you when there is news about Lendara's products.",
+    fields: { name: "Name", email: "Email", company: "Company or project (optional)", interest: "What are you interested in?" },
+    interests: {
+      anchor: "Lendara Ramp: from local currency to USDC",
+      shield: "Lendara Shield: private payments",
+      tokenization: "Lendara Tokenization: open your business to investors",
+      all: "All products",
+    },
+    submit: "Join the waitlist",
+    privacy: "We only use your details to write to you about Lendara.",
+    done: {
+      title: "Done, you are on the list!",
+      body: "We will write to you when there is news.",
+      redirecting: "Taking you to the home page…",
+    },
+    errors: {
+      name: "Enter your name.",
+      email: "Enter a valid email.",
+      failed: "We could not save your details. Try again in a few seconds.",
+      limited: "We got many sign-ups from your network. Try again in a while.",
+    },
+  },
   final: {
     eyebrow: "For developers",
     title: "Try it in five minutes",

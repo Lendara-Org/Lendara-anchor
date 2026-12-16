@@ -24,10 +24,14 @@ type rateRule struct {
 }
 
 // rateRules cover the operations that create rows without a real cost to
-// the caller: projects need no auth at all, and sessions and deposits only
-// need a free API key or SEP-10 account.
+// the caller: projects and the waitlist need no auth at all, and sessions and
+// deposits only need a free API key or SEP-10 account.
 var rateRules = map[string]rateRule{
 	"CreateProject": {limit: 10, window: time.Hour, key: func(_ context.Context, r *http.Request) string {
+		return clientIP(r)
+	}},
+	// Higher than projects: at an event many people sign up behind one IP.
+	"JoinWaitlist": {limit: 60, window: time.Hour, key: func(_ context.Context, r *http.Request) string {
 		return clientIP(r)
 	}},
 	"CreateSession": {limit: 60, window: time.Minute, key: func(ctx context.Context, _ *http.Request) string {
