@@ -9,6 +9,7 @@ import { SiteFooter } from "../brand/site-footer";
 import { SiteHeader } from "../brand/site-header";
 import { StatusPill } from "../widget/ui";
 import { TransferCard } from "./transfer-card";
+import { WaitlistForm } from "./waitlist-form";
 
 /*
  * Shield's recipes (white page, hero with a scene, bordered sections, the developer
@@ -230,6 +231,22 @@ export function Landing({ lang, t }: { lang: DocLang; t: LandingCopy }) {
             </div>
           </div>
           <p className="max-w-[880px] text-base leading-7 text-gray">{t.status.note}</p>
+        </section>
+
+        {/* The header's "Waitlist" link lands here (/<lang>#waitlist). */}
+        <section aria-labelledby="waitlist" className="scroll-mt-8 border-t border-line pt-12 lg:pt-16">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+            <div className="space-y-3">
+              <p className="text-base font-medium text-product-ramp lg:text-lg">{t.waitlist.eyebrow}</p>
+              <h2 id="waitlist" className={SECTION_TITLE}>
+                {t.waitlist.title}
+              </h2>
+              <p className="text-lg leading-8 text-gray">{t.waitlist.lead}</p>
+            </div>
+            <div className="rounded-3xl border border-line bg-surface p-6 lg:p-8">
+              <WaitlistForm lang={lang} t={t.waitlist} />
+            </div>
+          </div>
         </section>
 
         <section aria-labelledby="final" className="developer-banner">

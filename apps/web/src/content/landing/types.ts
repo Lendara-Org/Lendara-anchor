@@ -37,5 +37,16 @@ export type LandingCopy = {
     more: string;
   };
   status: { title: string; done: string[]; next: string[]; doneLabel: string; nextLabel: string; note: string };
+  waitlist: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    fields: { name: string; email: string; company: string; interest: string };
+    interests: { anchor: string; shield: string; tokenization: string; all: string };
+    submit: string;
+    privacy: string;
+    done: { title: string; body: string };
+    errors: { name: string; email: string; failed: string; limited: string };
+  };
   final: { eyebrow: string; title: string; body: string; primary: string; secondary: string };
 };

@@ -6,8 +6,8 @@ type Lang = "es" | "en";
 type Section = "docs" | "dashboard";
 
 const COPY = {
-  es: { docs: "Docs", dashboard: "Dashboard", demo: "Demo", start: "Probar el sandbox", main: "Principal" },
-  en: { docs: "Docs", dashboard: "Dashboard", demo: "Demo", start: "Try the sandbox", main: "Main" },
+  es: { docs: "Docs", demo: "Demo", waitlist: "Waitlist", start: "Probar el sandbox", main: "Principal" },
+  en: { docs: "Docs", demo: "Demo", waitlist: "Waitlist", start: "Try the sandbox", main: "Main" },
 } satisfies Record<Lang, Record<string, string>>;
 
 /**
@@ -41,14 +41,15 @@ export function SiteHeader({
             </Link>
           </li>
           <li>
-            <Link href="/dashboard" aria-current={current === "dashboard" ? "page" : undefined} className={link}>
-              {t.dashboard}
-            </Link>
-          </li>
-          <li>
             <a href={DEMO_URL} target="_blank" rel="noreferrer" className={link}>
               {t.demo}
             </a>
+          </li>
+          {/* The dashboard has no link here: the "Try the sandbox" button opens it. */}
+          <li>
+            <Link href={`/${lang}#waitlist`} className={link}>
+              {t.waitlist}
+            </Link>
           </li>
           {/* Below lg the menu joins the links row: the only way to the other products. */}
           <li className="lg:hidden">
