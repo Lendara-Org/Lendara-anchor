@@ -1,6 +1,7 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import { type FormEvent, useEffect, useState } from "react";
 import type { LandingCopy } from "@/content/landing/types";
 import type { DocLang } from "@/lib/docs";
 import { type WaitlistInterest, joinWaitlist } from "@/lib/waitlist-api";
@@ -9,17 +10,26 @@ import { Button, Field, Notice, errorProps, inputClass } from "../widget/ui";
 
 const INTERESTS: WaitlistInterest[] = ["anchor", "shield", "tokenization", "all"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Long enough to read the confirmation before going back to the landing.
+const REDIRECT_MS = 3000;
 
 type Errors = { name?: string; email?: string };
 
-/** The landing's waitlist form: a few fields, stored by POST /waitlist. */
+/** The waitlist form: a few fields, stored by POST /waitlist; then back to the landing. */
 export function WaitlistForm({ lang, t }: { lang: DocLang; t: LandingCopy["waitlist"] }) {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [interest, setInterest] = useState<WaitlistInterest>("anchor");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error" | "limited">("idle");
+
+  useEffect(() => {
+    if (status !== "done") return;
+    const timer = setTimeout(() => router.replace(`/${lang}`), REDIRECT_MS);
+    return () => clearTimeout(timer);
+  }, [status, lang, router]);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -49,6 +59,7 @@ export function WaitlistForm({ lang, t }: { lang: DocLang; t: LandingCopy["waitl
       <Notice tone="ok">
         <p className="font-semibold">{t.done.title}</p>
         <p>{t.done.body}</p>
+        <p className="mt-2 text-gray">{t.done.redirecting}</p>
       </Notice>
     );
   }
@@ -60,6 +71,8 @@ export function WaitlistForm({ lang, t }: { lang: DocLang; t: LandingCopy["waitl
           <input
             id="waitlist-name"
             autoComplete="name"
+            autoCapitalize="words"
+            enterKeyHint="next"
             maxLength={100}
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -71,7 +84,12 @@ export function WaitlistForm({ lang, t }: { lang: DocLang; t: LandingCopy["waitl
           <input
             id="waitlist-email"
             type="email"
+            inputMode="email"
             autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
             maxLength={254}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -83,6 +101,7 @@ export function WaitlistForm({ lang, t }: { lang: DocLang; t: LandingCopy["waitl
           <input
             id="waitlist-company"
             autoComplete="organization"
+            enterKeyHint="done"
             maxLength={100}
             value={company}
             onChange={(e) => setCompany(e.target.value)}
@@ -107,8 +126,8 @@ export function WaitlistForm({ lang, t }: { lang: DocLang; t: LandingCopy["waitl
       {(status === "error" || status === "limited") && (
         <Notice tone="error">{status === "limited" ? t.errors.limited : t.errors.failed}</Notice>
       )}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Button type="submit" loading={status === "sending"}>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <Button type="submit" loading={status === "sending"} className="min-h-14 w-full sm:w-auto">
           {t.submit}
         </Button>
         <p className="text-base leading-6 text-gray">{t.privacy}</p>

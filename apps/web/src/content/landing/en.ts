@@ -89,19 +89,27 @@ export const en: LandingCopy = {
     note: "In the sandbox, fiat payments are simulated and the USDC is a test asset with no value. Operating with real money requires licenses and banking rails that are not connected yet.",
   },
   waitlist: {
+    meta: {
+      title: "Waitlist · Lendara",
+      description: "Leave your details and we will write to you when there is news about Lendara's products.",
+    },
     eyebrow: "Waitlist",
     title: "Be the first to know what is next",
     lead: "Leave your details and we will write to you when there is news about Lendara's products.",
     fields: { name: "Name", email: "Email", company: "Company or project (optional)", interest: "What are you interested in?" },
     interests: {
-      anchor: "Lendara Anchor: local currency to USDC",
+      anchor: "Lendara Ramp: from local currency to USDC",
       shield: "Lendara Shield: private payments",
       tokenization: "Lendara Tokenization: open your business to investors",
       all: "All products",
     },
     submit: "Join the waitlist",
     privacy: "We only use your details to write to you about Lendara.",
-    done: { title: "Done, you are on the list!", body: "We will write to you when there is news." },
+    done: {
+      title: "Done, you are on the list!",
+      body: "We will write to you when there is news.",
+      redirecting: "Taking you to the home page…",
+    },
     errors: {
       name: "Enter your name.",
       email: "Enter a valid email.",

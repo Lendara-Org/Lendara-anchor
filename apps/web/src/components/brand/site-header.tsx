@@ -3,7 +3,7 @@ import { DEMO_URL } from "@/lib/site";
 import { LanguageSwitch, NetworkBadge, ProductMark, ProductsMenu } from "./product-bar";
 
 type Lang = "es" | "en";
-type Section = "docs" | "dashboard";
+type Section = "docs" | "dashboard" | "waitlist";
 
 const COPY = {
   es: { docs: "Docs", demo: "Demo", waitlist: "Waitlist", start: "Probar el sandbox", main: "Principal" },
@@ -47,7 +47,7 @@ export function SiteHeader({
           </li>
           {/* The dashboard has no link here: the "Try the sandbox" button opens it. */}
           <li>
-            <Link href={`/${lang}#waitlist`} className={link}>
+            <Link href={`/${lang}/waitlist`} aria-current={current === "waitlist" ? "page" : undefined} className={link}>
               {t.waitlist}
             </Link>
           </li>
