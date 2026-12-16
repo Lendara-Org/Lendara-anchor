@@ -61,3 +61,14 @@ type TransactionEvent struct {
 	ToStatus      string
 	CreatedAt     time.Time
 }
+
+type WaitlistEntry struct {
+	ID        uuid.UUID
+	Name      string
+	Email     string
+	Company   *string
+	Interest  string
+	Lang      string
+	CreatedAt time.Time
+	UpdatedAt time.Time
+}

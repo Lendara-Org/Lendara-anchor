@@ -4,7 +4,7 @@ import { useState } from "react";
 import { digitsOnly } from "@/lib/card";
 import { formatAmount, shorten } from "@/lib/format";
 import type { StepProps } from "./draft";
-import { Button, DetailRow, LockIcon, Panel, StepActions } from "./ui";
+import { Button, DetailRow, StepActions } from "./ui";
 
 type Props = Omit<StepProps, "onChange" | "onNext"> & {
   destination: string | undefined;
@@ -27,37 +27,30 @@ export function ReviewStep({ t, draft, destination, onPay, onBack }: Props) {
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-4">
-      <Panel>
-        <dl className="divide-y divide-line">
-          <DetailRow label={t.review.youPay}>{youPay}</DetailRow>
-          <DetailRow label={t.review.rate}>
-            1 {quote.asset_code} = {formatAmount(quote.rate, t.locale)} {quote.fiat_currency}
+    <div className="flex flex-1 flex-col gap-6">
+      <dl className="rounded-2xl border border-line px-5">
+        <DetailRow label={t.review.youPay}>{youPay}</DetailRow>
+        <DetailRow label={t.review.rate}>
+          1 {quote.asset_code} = {formatAmount(quote.rate, t.locale)} {quote.fiat_currency}
+        </DetailRow>
+        <DetailRow label={t.review.fee}>
+          {formatAmount(quote.fee, t.locale, 7)} {quote.asset_code}
+        </DetailRow>
+        <DetailRow label={t.review.youReceive} strong>
+          {formatAmount(quote.amount_out, t.locale, 7)} {quote.asset_code}
+        </DetailRow>
+      </dl>
+      <dl className="rounded-2xl border border-line px-5">
+        {destination && (
+          <DetailRow label={t.review.destination} mono>
+            <span title={destination}>{shorten(destination)}</span>
           </DetailRow>
-          <DetailRow label={t.review.fee}>
-            {formatAmount(quote.fee, t.locale, 7)} {quote.asset_code}
-          </DetailRow>
-          <DetailRow label={t.review.youReceive} strong>
-            {formatAmount(quote.amount_out, t.locale, 7)} {quote.asset_code}
-          </DetailRow>
-        </dl>
-      </Panel>
-      <Panel>
-        <dl className="divide-y divide-line">
-          {destination && (
-            <DetailRow label={t.review.destination}>
-              <span title={destination}>{shorten(destination)}</span>
-            </DetailRow>
-          )}
-          <DetailRow label={t.review.card}>VISA •••• {digitsOnly(draft.cardNumber).slice(-4)}</DetailRow>
-          <DetailRow label={t.review.buyer}>
-            <span className="font-sans">{draft.name.trim()}</span>
-          </DetailRow>
-        </dl>
-      </Panel>
+        )}
+        <DetailRow label={t.review.card}>Visa ···· {digitsOnly(draft.cardNumber).slice(-4)}</DetailRow>
+        <DetailRow label={t.review.buyer}>{draft.name.trim()}</DetailRow>
+      </dl>
       <StepActions onBack={paying ? undefined : onBack} backLabel={t.back}>
-        <Button type="button" onClick={pay} loading={paying} className="flex items-center justify-center gap-2">
-          <LockIcon />
+        <Button type="button" onClick={pay} loading={paying}>
           {t.review.pay(youPay)}
         </Button>
       </StepActions>

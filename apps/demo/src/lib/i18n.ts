@@ -1,3 +1,4 @@
+import { NUMBER_LOCALE } from "./format";
 export type Lang = "es" | "en";
 
 // Fictitious app that integrates Lendara.
@@ -6,9 +7,9 @@ export const APP_NAME = "Demo";
 const en = {
   copy: "Copy",
   copied: "Copied",
-  banner: "Demo app on Stellar testnet. Payments are simulated by the Lendara sandbox; no real money moves.",
+  banner: "Demo app on Stellar testnet. Payments are simulated by the Lendara Ramp sandbox; no real money moves.",
   title: "Add dollars to your wallet",
-  subtitle: "Pay in your local currency and receive USDC on Stellar in seconds.",
+  subtitle: "Pay in your local currency and receive USDC in your Stellar wallet.",
   wallet: {
     step: "Your Stellar wallet",
     create: "Create a test wallet",
@@ -50,18 +51,19 @@ const en = {
   testCard: "Test card",
   testCardRest: "any future date and CVC.",
   startError: "Could not start the payment.",
+  paymentError: "The payment didn't go through. You can try again; the details are in the widget events.",
   result: {
     received: (usdc: string) => `${usdc} USDC received`,
     viewTx: "See the Stellar transaction",
   },
   events: "Widget events",
   code: {
-    eyebrow: "How this app integrates Lendara",
+    eyebrow: "How this app integrates Lendara Ramp",
     title: "Two snippets: one on your server, one in the browser",
     server: "Server",
     browser: "Browser",
     install: "Install",
-    keyHint: "Get an API key in the Lendara dashboard.",
+    keyHint: "Get an API key in the Lendara Ramp dashboard.",
     dashboard: "Open the dashboard",
   },
 };
@@ -71,9 +73,9 @@ export type Messages = typeof en;
 const es: Messages = {
   copy: "Copiar",
   copied: "Copiado",
-  banner: "App de demostración en Stellar testnet. Los pagos los simula el sandbox de Lendara; no se mueve dinero real.",
+  banner: "App de demostración en Stellar testnet. Los pagos los simula el sandbox de Lendara Ramp; no se mueve dinero real.",
   title: "Agrega dólares a tu wallet",
-  subtitle: "Paga en tu moneda local y recibe USDC en Stellar en segundos.",
+  subtitle: "Paga en tu moneda local y recibe USDC en tu wallet de Stellar.",
   wallet: {
     step: "Tu wallet de Stellar",
     create: "Crear una wallet de prueba",
@@ -115,21 +117,22 @@ const es: Messages = {
   testCard: "Tarjeta de prueba",
   testCardRest: "cualquier fecha futura y CVC.",
   startError: "No se pudo iniciar el pago.",
+  paymentError: "El pago no se completó. Puedes intentarlo de nuevo; el detalle está en los eventos del widget.",
   result: {
     received: (usdc: string) => `Recibiste ${usdc} USDC`,
     viewTx: "Ver la transacción en Stellar",
   },
   events: "Eventos del widget",
   code: {
-    eyebrow: "Cómo integra Lendara esta app",
+    eyebrow: "Cómo integra Lendara Ramp esta app",
     title: "Dos fragmentos: uno en tu servidor y otro en el navegador",
     server: "Servidor",
     browser: "Navegador",
     install: "Instalación",
-    keyHint: "Consigue una API key en el dashboard de Lendara.",
+    keyHint: "Consigue una API key en el dashboard de Lendara Ramp.",
     dashboard: "Abrir el dashboard",
   },
 };
 
 export const messages: Record<Lang, Messages> = { es, en };
-export const locales: Record<Lang, string> = { es: "es-CR", en: "en-US" };
+export const locales: Record<Lang, string> = NUMBER_LOCALE;

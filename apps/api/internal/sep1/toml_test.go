@@ -8,7 +8,7 @@ import (
 	"github.com/stellar/go-stellar-sdk/keypair"
 	"github.com/stellar/go-stellar-sdk/network"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/config"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/config"
 )
 
 func testConfig(t *testing.T) config.Config {

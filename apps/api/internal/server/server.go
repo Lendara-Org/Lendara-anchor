@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
 )
 
 // Pinger reports whether a dependency (the database) is reachable.

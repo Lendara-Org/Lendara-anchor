@@ -21,7 +21,7 @@ import (
 	"github.com/stellar/go-stellar-sdk/txnbuild"
 	"github.com/stellar/go-stellar-sdk/xdr"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/config"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/config"
 )
 
 const (

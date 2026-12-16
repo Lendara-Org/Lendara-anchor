@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await resolve(params);
   const page = docs[lang].pages[slug];
   return {
-    title: `${page.title} · Docs`,
+    // The layout's template appends "· Lendara Ramp"; the index title already names it.
+    title: slug ? `${page.title} · Docs` : { absolute: `${page.title} · Docs` },
     description: page.description,
     alternates: { languages: Object.fromEntries(DOC_LANGS.map((l) => [l, docHref(l, slug)])) },
   };

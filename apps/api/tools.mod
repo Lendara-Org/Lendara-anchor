@@ -1,4 +1,4 @@
-module github.com/Lendara-Org/Lendara-monorepo/apps/api/tools
+module github.com/Lendara-Org/Lendara-anchor/apps/api/tools
 
 go 1.27
 

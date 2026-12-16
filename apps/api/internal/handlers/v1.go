@@ -10,11 +10,11 @@ import (
 	"github.com/google/uuid"
 	"github.com/stellar/go-stellar-sdk/strkey"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/db"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/project"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/sandbox"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/transaction"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/db"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/project"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sandbox"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/transaction"
 )
 
 // Limits of GET /v1/transactions.

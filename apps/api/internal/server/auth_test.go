@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/handlers"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/handlers"
 )
 
 const validToken = "valid-token"

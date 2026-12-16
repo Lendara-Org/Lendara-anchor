@@ -24,8 +24,8 @@ export function DetailsStep({ t, draft, onChange, onNext, onBack }: StepProps) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-1 flex-col gap-4">
-      <p className="text-sm text-gray">{t.details.intro}</p>
+    <form onSubmit={submit} noValidate className="flex flex-1 flex-col gap-6">
+      <p className="text-base text-gray">{t.details.intro}</p>
       <Field id="name" label={t.details.name} error={show(errors.name)}>
         <input
           id="name"

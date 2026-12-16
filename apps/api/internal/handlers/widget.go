@@ -6,11 +6,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/db"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/sandbox"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/transaction"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/widgetauth"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/db"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sandbox"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/transaction"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/widgetauth"
 )
 
 // CreateWidgetSession exchanges the one-time token of the interactive URL

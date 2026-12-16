@@ -6,8 +6,8 @@ import (
 
 	"github.com/stellar/go-stellar-sdk/network"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/sep10"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sep10"
 )
 
 // GetSep10Challenge returns a challenge transaction for the client account.

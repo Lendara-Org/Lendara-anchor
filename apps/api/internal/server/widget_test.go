@@ -12,7 +12,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/stellar/go-stellar-sdk/keypair"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
 )
 
 // widgetDo sends a request with a widget session token (or none if empty).

@@ -10,7 +10,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stellar/go-stellar-sdk/keypair"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/db"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/db"
 )
 
 // newStore connects to TEST_DATABASE_URL (migrated with `make migrate`).

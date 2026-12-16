@@ -17,11 +17,11 @@ import (
 	"github.com/oapi-codegen/runtime"
 	"github.com/stellar/go-stellar-sdk/strkey"
 
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/api"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/db"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/sandbox"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/sep10"
-	"github.com/Lendara-Org/Lendara-monorepo/apps/api/internal/transaction"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/api"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/db"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sandbox"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/sep10"
+	"github.com/Lendara-Org/Lendara-anchor/apps/api/internal/transaction"
 )
 
 // SEP-24 settings of the sandbox. Asset and limits live in package sandbox.

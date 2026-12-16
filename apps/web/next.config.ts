@@ -4,6 +4,9 @@ const apiBaseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:80
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Each route has its own root layout (so <html lang> is the page's language), so an
+  // unmatched URL needs app/global-not-found.tsx (experimental in Next 16, as in Shield).
+  experimental: { globalNotFound: true },
   // The SDK ships TypeScript sources inside the monorepo.
   transpilePackages: ["@lendara/ramp"],
   async headers() {

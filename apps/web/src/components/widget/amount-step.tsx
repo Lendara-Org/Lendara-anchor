@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { formatAmount } from "@/lib/format";
 import { ApiError, FIAT_CURRENCIES, widgetApi, type Quote } from "@/lib/widget-api";
 import { COUNTRY_BY_CURRENCY, type StepProps } from "./draft";
-import { Button, DetailRow, ErrorText, Panel, StepActions } from "./ui";
+import { Button, DetailRow, errorProps, Field, inputClass, StepActions } from "./ui";
 
 const AMOUNT = /^\d+(\.\d{1,2})?$/;
 
@@ -50,69 +50,61 @@ export function AmountStep({ accessToken, t, draft, onChange, onNext, onError }:
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-1 flex-col gap-5">
-      <fieldset>
-        <legend className="mb-2 text-sm text-gray">{t.amount.currency}</legend>
-        <div className="grid grid-cols-3 gap-2">
-          {FIAT_CURRENCIES.map((c) => (
-            <label
-              key={c}
-              className="cursor-pointer rounded-md border border-line bg-surface py-2.5 text-center font-mono text-sm transition has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-crimson"
-            >
-              <input
-                type="radio"
-                name="currency"
-                value={c}
-                checked={currency === c}
-                onChange={() => onChange({ currency: c, country: COUNTRY_BY_CURRENCY[c] })}
-                className="sr-only"
-              />
-              {c}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+    <form onSubmit={submit} className="flex flex-1 flex-col gap-6">
+      {/* Shield's segmented control (deposit-flow.tsx). */}
+      <div role="radiogroup" aria-label={t.amount.currency} className="inline-flex w-fit rounded-xl border border-line bg-surface p-1 text-base">
+        {FIAT_CURRENCIES.map((c) => (
+          <button
+            key={c}
+            type="button"
+            role="radio"
+            aria-checked={currency === c}
+            onClick={() => onChange({ currency: c, country: COUNTRY_BY_CURRENCY[c] })}
+            className="min-h-12 rounded-lg px-4 py-3 text-gray aria-checked:bg-ink aria-checked:text-paper"
+          >
+            {c}
+          </button>
+        ))}
+      </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="amount" className="text-sm text-gray">
-          {t.amount.amount}
-        </label>
-        <div className="flex items-center rounded-md border border-line bg-surface transition focus-within:border-ink">
+      <Field
+        id="amount"
+        label={t.amount.amount}
+        error={draft.amount !== "" && !valid ? t.amount.invalid : quoteError}
+      >
+        <div className="relative">
           <input
             id="amount"
             inputMode="decimal"
             autoComplete="off"
             autoFocus
-            placeholder="0.00"
+            placeholder="25000"
             value={draft.amount}
             onChange={(e) => onChange({ amount: e.target.value })}
-            aria-invalid={draft.amount !== "" && !valid}
-            className="h-14 w-full bg-transparent px-3 font-mono text-2xl outline-none"
+            className={`${inputClass} pr-16 tabular-nums`}
+            {...errorProps("amount", draft.amount !== "" && !valid ? t.amount.invalid : quoteError)}
           />
-          <span className="px-3 font-mono text-sm text-gray">{currency}</span>
+          <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-lg text-gray">{currency}</span>
         </div>
-        {draft.amount !== "" && !valid ? <ErrorText>{t.amount.invalid}</ErrorText> : quoteError && <ErrorText>{quoteError}</ErrorText>}
-      </div>
+      </Field>
 
-      <Panel>
-        <dl aria-live="polite" className="divide-y divide-line">
-          {current ? (
-            <>
-              <DetailRow label={t.amount.rate}>
-                1 {current.asset_code} = {formatAmount(current.rate, t.locale)} {current.fiat_currency}
-              </DetailRow>
-              <DetailRow label={t.amount.fee}>
-                {formatAmount(current.fee, t.locale, 7)} {current.asset_code}
-              </DetailRow>
-              <DetailRow label={t.amount.receive} strong>
-                {formatAmount(current.amount_out, t.locale, 7)} {current.asset_code}
-              </DetailRow>
-            </>
-          ) : (
-            <p className="py-3 text-sm text-gray">{t.amount.hint}</p>
-          )}
-        </dl>
-      </Panel>
+      <dl aria-live="polite">
+        {current ? (
+          <>
+            <DetailRow label={t.amount.rate}>
+              1 {current.asset_code} = {formatAmount(current.rate, t.locale)} {current.fiat_currency}
+            </DetailRow>
+            <DetailRow label={t.amount.fee}>
+              {formatAmount(current.fee, t.locale, 7)} {current.asset_code}
+            </DetailRow>
+            <DetailRow label={t.amount.receive} strong>
+              {formatAmount(current.amount_out, t.locale, 7)} {current.asset_code}
+            </DetailRow>
+          </>
+        ) : (
+          <p className="text-base text-gray">{t.amount.hint}</p>
+        )}
+      </dl>
 
       <StepActions backLabel={t.back}>
         <Button type="submit" disabled={!current}>
