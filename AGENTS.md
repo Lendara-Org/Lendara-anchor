@@ -298,6 +298,10 @@ any state → error (with `message`)
   it moves into the link row, it is never hidden. The badge says **"Testnet"** in every product (it is the network);
   "sandbox" is used in copy for Lendara Anchor's simulated rails. One footer (`components/brand/site-footer.tsx`) for
   landing, docs, dashboard and 404.
+- **Waitlist:** the header has no "Dashboard" link (the "Try the sandbox" CTA opens it); its "Waitlist" link goes to
+  the landing section `/<lang>#waitlist`. The form calls the public `POST /waitlist` (rate limited per IP), which
+  upserts into `waitlist_entries` by email (case insensitive) and always answers 204. Read the contacts in the
+  Railway Postgres (`SELECT * FROM waitlist_entries ORDER BY created_at DESC`).
 - Each route has its own root layout (`app/[lang]`, `app/docs/[lang]`, `app/dashboard`, `app/widget`, `app/(root)`) so
   `<html lang>` matches the page language; unmatched URLs fall into `app/global-not-found.tsx`.
 - The landing copies Shield's structure (hero with scene, two ways in, bordered sections, closing panel) with the
